@@ -1,0 +1,1313 @@
+/* Royals Medien-Ordner – Backend */
+
+:root {
+	--rmf-accent: var(--wp-admin-theme-color, #2271b1);
+	--rmf-accent-dark: var(--wp-admin-theme-color-darker-10, #135e96);
+	--rmf-accent-soft: #f0f6fc;
+	--rmf-line: #dcdcde;
+	--rmf-line-soft: #f0f0f1;
+	--rmf-muted: #646970;
+	--rmf-text: #1d2327;
+	--rmf-folder: #dba617;
+	--rmf-side: 272px;
+}
+
+/* ------------------------------------------------------------------ Layout */
+
+.rmf-layout {
+	display: flex;
+	align-items: flex-start;
+}
+
+.rmf-main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rmf-main > .wrap {
+	margin-left: 20px;
+}
+
+.rmf-sidebar {
+	flex: 0 0 var(--rmf-side);
+	width: var(--rmf-side);
+	transition: flex-basis 0.15s ease, width 0.15s ease;
+	box-sizing: border-box;
+	position: sticky;
+	top: 32px;
+	height: calc(100vh - 32px);
+	margin-left: -20px;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-right: 1px solid var(--rmf-line);
+}
+
+.rmf-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 16px 16px 10px;
+}
+
+.rmf-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.rmf-new .dashicons,
+.rmf-bar .button .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	margin: 0 4px 0 -2px;
+	vertical-align: text-bottom;
+}
+
+.rmf-new {
+	display: inline-flex !important;
+	align-items: center;
+}
+
+.rmf-tools {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 0 16px 12px;
+	border-bottom: 1px solid var(--rmf-line-soft);
+}
+
+.rmf-tools .rmf-search,
+.rmf-tools .rmf-sort {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.rmf-nav {
+	flex: 1 1 auto;
+	overflow: auto;
+	padding: 8px 8px 16px;
+	overscroll-behavior: contain;
+}
+
+.rmf-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rmf-nav li {
+	margin: 0;
+}
+
+.rmf-smart {
+	padding-bottom: 8px !important;
+	margin-bottom: 8px !important;
+	border-bottom: 1px solid var(--rmf-line-soft);
+}
+
+.rmf-foot {
+	border-top: 1px solid var(--rmf-line-soft);
+	padding: 10px 16px 14px;
+	font-size: 12px;
+	color: var(--rmf-muted);
+}
+
+.rmf-hint {
+	margin: 0 0 6px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.rmf-settings-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	text-decoration: none;
+}
+
+.rmf-settings-link .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* ------------------------------------------------------------------ Eintraege */
+
+.rmf-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 32px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--rmf-text);
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rmf-item:hover {
+	background: var(--rmf-line-soft);
+	color: var(--rmf-text);
+}
+
+.rmf-item:focus,
+.rmf-caret:focus,
+.rmf-act:focus {
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 2px var(--rmf-accent);
+}
+
+/* Core setzt [role="treeitem"] span[aria-hidden] absolut, hier zuruecksetzen. */
+.rmf-nav .rmf-item span[aria-hidden] {
+	position: static;
+}
+
+.rmf-item .dashicons {
+	flex: 0 0 18px;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: #8c8f94;
+}
+
+.rmf-item.is-current {
+	background: var(--rmf-accent-soft);
+	color: var(--rmf-accent-dark);
+	font-weight: 600;
+}
+
+.rmf-item.is-current .dashicons {
+	color: var(--rmf-accent);
+}
+
+.rmf-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rmf-count {
+	flex: 0 0 auto;
+	margin-left: auto;
+	padding: 0 6px;
+	color: var(--rmf-muted);
+	font-size: 12px;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+.rmf-years-toggle .rmf-chev {
+	margin-left: auto;
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	transition: transform 0.15s ease;
+}
+
+.rmf-years.is-open .rmf-chev {
+	transform: rotate(180deg);
+}
+
+.rmf-years ul .rmf-item {
+	padding-left: 32px;
+}
+
+/* ------------------------------------------------------------------ Baum */
+
+.rmf-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 32px;
+	padding-left: calc(var(--rmf-level, 0) * 16px);
+	border-radius: 4px;
+}
+
+.rmf-row:hover {
+	background: #f6f7f7;
+}
+
+.rmf-row.is-current {
+	background: var(--rmf-accent-soft);
+}
+
+.rmf-row .rmf-item {
+	padding-left: 2px;
+	background: none;
+}
+
+.rmf-row.is-current .rmf-item {
+	color: var(--rmf-accent-dark);
+	font-weight: 600;
+}
+
+.rmf-row .dashicons-category {
+	color: var(--rmf-folder);
+}
+
+.rmf-caret,
+.rmf-caret-space {
+	flex: 0 0 20px;
+	width: 20px;
+	height: 24px;
+}
+
+.rmf-caret {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: var(--rmf-muted);
+	cursor: pointer;
+}
+
+.rmf-caret .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	transition: transform 0.15s ease;
+}
+
+.rmf-node.is-open > .rmf-row .rmf-caret .dashicons {
+	transform: rotate(90deg);
+}
+
+.rmf-acts {
+	display: none;
+	flex: 0 0 auto;
+	margin-left: auto;
+	padding-right: 2px;
+}
+
+.rmf-row:hover .rmf-acts,
+.rmf-row:focus-within .rmf-acts {
+	display: flex;
+}
+
+.rmf-row:hover .rmf-count,
+.rmf-row:focus-within .rmf-count {
+	display: none;
+}
+
+.rmf-act {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: var(--rmf-muted);
+	cursor: pointer;
+}
+
+.rmf-act:hover {
+	background: #fff;
+	color: var(--rmf-accent);
+}
+
+.rmf-act--delete:hover {
+	color: #b32d2e;
+}
+
+.rmf-act .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.rmf-row.is-editing .dashicons-category {
+	flex: 0 0 18px;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	margin-left: 2px;
+}
+
+.rmf-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	min-height: 28px !important;
+	margin: 2px 4px 2px 6px;
+	padding: 0 6px !important;
+}
+
+.rmf-empty {
+	margin: 8px;
+	color: var(--rmf-muted);
+}
+
+@media (hover: none) {
+	.rmf-acts {
+		display: flex;
+	}
+
+	.rmf-row .rmf-count {
+		display: none;
+	}
+}
+
+/* ------------------------------------------------------------------ Drag & Drop */
+
+.rmf-drop-inside {
+	background: var(--rmf-accent-soft) !important;
+	box-shadow: inset 0 0 0 2px var(--rmf-accent);
+}
+
+.rmf-row.rmf-drop-before::before,
+.rmf-row.rmf-drop-after::after {
+	content: "";
+	position: absolute;
+	left: calc(var(--rmf-level, 0) * 16px + 20px);
+	right: 4px;
+	height: 2px;
+	background: var(--rmf-accent);
+	border-radius: 2px;
+	pointer-events: none;
+}
+
+.rmf-row.rmf-drop-before::before {
+	top: -1px;
+}
+
+.rmf-row.rmf-drop-after::after {
+	bottom: -1px;
+}
+
+.rmf-dragging .rmf-tree {
+	min-height: 40px;
+}
+
+.rmf-ghost {
+	position: fixed;
+	top: -1000px;
+	left: -1000px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: var(--rmf-accent);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* Verschobene Dateien verlassen die Ansicht: kurz ausblenden, dann entfernt das Skript sie. */
+li.attachment.rmf-is-leaving {
+	opacity: 0;
+	transform: scale(0.92);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+	pointer-events: none;
+}
+
+.wp-list-table tr.rmf-is-leaving {
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	li.attachment.rmf-is-leaving,
+	.wp-list-table tr.rmf-is-leaving {
+		transition: none;
+	}
+}
+
+.column-rmf_folder {
+	width: 14%;
+}
+
+/* ------------------------------------------------------------------ Pfad + Kacheln */
+
+.rmf-browser {
+	margin: 12px 0 18px;
+}
+
+.rmf-bar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	min-height: 32px;
+}
+
+.rmf-crumbs {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2px;
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 14px;
+}
+
+.rmf-crumb {
+	padding: 4px 6px;
+	border-radius: 4px;
+	text-decoration: none;
+}
+
+a.rmf-crumb:hover {
+	background: var(--rmf-line-soft);
+}
+
+.rmf-crumb.is-current {
+	color: var(--rmf-text);
+	font-weight: 600;
+}
+
+.rmf-sep {
+	color: #a7aaad;
+}
+
+.rmf-bar-acts {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-left: auto;
+}
+
+.rmf-side-toggle {
+	display: none !important;
+}
+
+.rmf-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 14px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rmf-tiles li {
+	margin: 0;
+}
+
+.rmf-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 8px 8px 10px;
+	border: 1px solid var(--rmf-line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--rmf-text);
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.rmf-tile:hover,
+.rmf-tile:focus {
+	border-color: var(--rmf-accent);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+	color: var(--rmf-text);
+}
+
+.rmf-tile:focus {
+	outline: 2px solid var(--rmf-accent);
+	outline-offset: 1px;
+}
+
+.rmf-tile.rmf-drop-inside {
+	transform: scale(1.03);
+}
+
+.rmf-mosaic {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	margin-bottom: 6px;
+	overflow: hidden;
+	border-radius: 5px;
+	background: #f6f7f7;
+}
+
+.rmf-mosaic-grid {
+	display: grid;
+	gap: 2px;
+	width: 100%;
+	height: 100%;
+}
+
+.rmf-mosaic-grid img.is-broken {
+	visibility: hidden;
+}
+
+.rmf-mosaic-grid img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	object-fit: cover;
+}
+
+.rmf-n1 {
+	grid-template: 1fr / 1fr;
+}
+
+.rmf-n2 {
+	grid-template: 1fr / 1fr 1fr;
+}
+
+.rmf-n3 {
+	grid-template: 1fr 1fr / 2fr 1fr;
+}
+
+.rmf-n3 img:first-child {
+	grid-row: span 2;
+}
+
+.rmf-n4 {
+	grid-template: 1fr 1fr / 1fr 1fr;
+}
+
+.rmf-mosaic-empty {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+	color: var(--rmf-folder);
+}
+
+.rmf-mosaic-loading {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, #f0f0f1 25%, #f6f7f7 50%, #f0f0f1 75%);
+	background-size: 200% 100%;
+	animation: rmf-shimmer 1.2s linear infinite;
+}
+
+@keyframes rmf-shimmer {
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+.rmf-tile-name {
+	overflow: hidden;
+	font-weight: 600;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.rmf-tile-meta {
+	color: var(--rmf-muted);
+	font-size: 12px;
+}
+
+.rmf-tiles-more {
+	margin: 10px 0 0;
+}
+
+/* ------------------------------------------------------------------ Medien-Dialog */
+
+/* Sortierung als dritte Spalte neben Typ und Datum (Core-Raster hat nur 2 Spalten). */
+.media-modal .attachments-browser .media-toolbar-secondary {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.media-toolbar-secondary label.rmf-sort-label {
+	grid-area: 1 / 3 / 2 / 4;
+}
+
+.media-toolbar-secondary select.rmf-sort-filter {
+	grid-area: 2 / 3 / 3 / 4;
+}
+
+.media-toolbar-secondary:not(:has(#media-attachment-filters)) label.rmf-sort-label {
+	grid-area: 1 / 2 / 2 / 3;
+}
+
+.media-toolbar-secondary:not(:has(#media-attachment-filters)) select.rmf-sort-filter {
+	grid-area: 2 / 2 / 3 / 3;
+}
+
+.media-modal .media-frame select.rmf-sort-filter {
+	margin-right: 0;
+}
+
+/* Ordner-Spalte links im Dialog */
+.attachments-browser.rmf-has-panel {
+	--rmf-mp: 240px;
+}
+
+.attachments-browser.rmf-has-panel .media-toolbar,
+.attachments-browser.rmf-has-panel:not(.has-load-more) .attachments,
+.attachments-browser.rmf-has-panel.has-load-more .attachments-wrapper,
+.attachments-browser.rmf-has-panel .uploader-inline {
+	left: var(--rmf-mp);
+}
+
+.rmf-mp {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	width: var(--rmf-mp);
+	box-sizing: border-box;
+	border-right: 1px solid var(--rmf-line);
+	background: #fcfcfc;
+}
+
+.rmf-mp-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 14px 12px 8px 16px;
+}
+
+.rmf-mp-title {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.rmf-mp-new {
+	display: inline-flex !important;
+	align-items: center;
+}
+
+.rmf-mp-new .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	margin-right: 2px;
+}
+
+.media-frame .rmf-mp .rmf-mp-search {
+	margin: 0 12px 8px;
+	width: auto;
+	max-width: none;
+}
+
+.rmf-mp-list {
+	flex: 1 1 auto;
+	overflow: auto;
+	padding: 0 8px 12px;
+	overscroll-behavior: contain;
+}
+
+.rmf-mp ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rmf-mp li {
+	margin: 0;
+}
+
+.rmf-mp .rmf-smart {
+	padding-bottom: 6px;
+	margin-bottom: 6px;
+	border-bottom: 1px solid var(--rmf-line-soft);
+}
+
+.rmf-mp .rmf-item {
+	min-height: 30px;
+	padding: 0 4px 0 6px;
+	font-size: 13px;
+}
+
+.rmf-mp .rmf-row .rmf-item {
+	padding-left: 2px;
+}
+
+.rmf-mp .rmf-smart .rmf-row .rmf-item {
+	padding-left: 6px;
+}
+
+.rmf-mp .rmf-row.is-current {
+	background: var(--rmf-accent-soft);
+	box-shadow: inset 3px 0 0 var(--rmf-accent);
+}
+
+.rmf-mp .rmf-row.is-current .rmf-item {
+	color: var(--rmf-accent-dark);
+	font-weight: 600;
+}
+
+.rmf-mp .rmf-row.is-editing {
+	gap: 4px;
+	padding: 2px 0 2px 6px;
+	margin-bottom: 4px;
+}
+
+.rmf-mp .rmf-row .rmf-count {
+	display: inline;
+}
+
+/* Feld "Ordner" in den Dateidetails: Knopf statt langer Klappliste */
+select.rmf-field.rmf-field--native {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0 !important;
+	white-space: nowrap;
+}
+
+.rmf-field-btn {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	max-width: 100%;
+	min-height: 32px;
+	box-sizing: border-box;
+	text-align: left;
+}
+
+.rmf-field-btn .dashicons {
+	flex: 0 0 18px;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.rmf-field-btn .dashicons-category {
+	color: var(--rmf-folder);
+}
+
+.rmf-field-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rmf-field-btn .rmf-field-chev {
+	flex-basis: 14px;
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	color: var(--rmf-muted);
+}
+
+.rmf-mp-foot {
+	display: block;
+	padding: 10px 12px 12px;
+	border-top: 1px solid var(--rmf-line-soft);
+}
+
+/* Sortierung steht in der Ordner-Spalte nur in schmalen Dialogen (sonst in der Filterleiste). */
+.rmf-mp-sortbox {
+	display: none;
+	margin-top: 10px;
+}
+
+.rmf-mp-sort-label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--rmf-muted);
+	font-size: 12px;
+}
+
+.media-frame .rmf-mp-foot select.rmf-prop-filter,
+.media-frame .rmf-mp-foot select.rmf-sort-filter {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+/* Unter 1200 px ist die Filterleiste fuer drei Spalten zu schmal: Sortierung in die Ordner-Spalte. */
+@media only screen and (max-width: 1199px) {
+	.media-modal .attachments-browser .media-toolbar-secondary {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.media-modal .attachments-browser .media-toolbar-secondary label.rmf-sort-label,
+	.media-modal .attachments-browser .media-toolbar-secondary select.rmf-sort-filter {
+		display: none;
+	}
+
+	.rmf-mp-sortbox {
+		display: block;
+	}
+
+	.attachments-browser.rmf-has-panel {
+		--rmf-mp: 210px;
+	}
+}
+
+@media only screen and (max-width: 900px) {
+	.attachments-browser.rmf-has-panel {
+		--rmf-mp: 190px;
+	}
+}
+
+@media only screen and (max-width: 640px), screen and (max-height: 400px) {
+	.rmf-mp {
+		display: none;
+	}
+
+	.attachments-browser.rmf-has-panel .media-toolbar,
+	.attachments-browser.rmf-has-panel:not(.has-load-more) .attachments,
+	.attachments-browser.rmf-has-panel.has-load-more .attachments-wrapper,
+	.attachments-browser.rmf-has-panel .uploader-inline {
+		left: 0;
+	}
+}
+
+/* ------------------------------------------------------------------ Meldung + Dialog */
+
+.rmf-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	z-index: 200000;
+	max-width: min(90vw, 560px);
+	padding: 10px 16px;
+	border-radius: 6px;
+	background: var(--rmf-text);
+	color: #fff;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 16px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rmf-toast.is-visible {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+.rmf-toast.is-error {
+	background: #b32d2e;
+}
+
+.rmf-dialog {
+	width: min(92vw, 460px);
+	max-height: 80vh;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+}
+
+.rmf-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.rmf-dialog form {
+	display: flex;
+	flex-direction: column;
+	max-height: 80vh;
+}
+
+.rmf-dialog h2 {
+	margin: 0;
+	padding: 18px 20px 10px;
+	font-size: 16px;
+}
+
+.rmf-pick-search {
+	margin: 0 20px 8px;
+}
+
+.rmf-pick-list {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 0 12px 8px;
+	overflow: auto;
+	list-style: none;
+}
+
+.rmf-pick-list li {
+	margin: 0;
+}
+
+.rmf-pick {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	padding: 6px 8px 6px calc(8px + var(--rmf-level, 0) * 16px);
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--rmf-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.rmf-pick:hover,
+.rmf-pick:focus {
+	outline: none;
+	background: var(--rmf-accent-soft);
+	box-shadow: inset 0 0 0 1px var(--rmf-accent);
+}
+
+.rmf-pick .dashicons-category {
+	color: var(--rmf-folder);
+}
+
+.rmf-pick.is-current {
+	background: var(--rmf-accent-soft);
+	box-shadow: inset 3px 0 0 var(--rmf-accent);
+	font-weight: 600;
+}
+
+.rmf-pick .rmf-name {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rmf-pick-path {
+	display: none;
+	overflow: hidden;
+	color: var(--rmf-muted);
+	font-size: 11px;
+	font-weight: 400;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.rmf-dialog.is-searching .rmf-pick-path {
+	display: block;
+}
+
+.rmf-dialog.is-searching .rmf-pick {
+	padding-left: 8px;
+}
+
+.rmf-pick .dashicons-flag {
+	color: #8c8f94;
+}
+
+.rmf-dialog-foot {
+	padding: 12px 20px;
+	border-top: 1px solid var(--rmf-line-soft);
+	text-align: right;
+}
+
+/* ------------------------------------------------------------------ Einstellungsseite */
+
+.rmf-settings .rmf-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	max-width: 900px;
+	margin: 16px 0;
+}
+
+.rmf-stat {
+	display: flex;
+	flex-direction: column;
+	padding: 14px 16px;
+	border: 1px solid var(--rmf-line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--rmf-text);
+	text-decoration: none;
+}
+
+a.rmf-stat:hover {
+	border-color: var(--rmf-accent);
+	color: var(--rmf-text);
+}
+
+.rmf-stat strong {
+	font-size: 24px;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+}
+
+.rmf-stat span {
+	color: var(--rmf-muted);
+}
+
+.rmf-stat--warn strong {
+	color: #b26200;
+}
+
+.rmf-card {
+	box-sizing: border-box;
+	max-width: 900px;
+	margin: 0 0 16px;
+	padding: 4px 20px 16px;
+	border: 1px solid var(--rmf-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.rmf-card h2 {
+	font-size: 1.2em;
+}
+
+.rmf-card--danger {
+	border-color: #f0b8b8;
+}
+
+.rmf-schemes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 8px;
+	margin: 12px 0;
+	padding: 0;
+	border: 0;
+}
+
+.rmf-scheme {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var(--rmf-line);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.rmf-scheme:has(input:checked) {
+	border-color: var(--rmf-accent);
+	background: var(--rmf-accent-soft);
+	box-shadow: 0 0 0 1px var(--rmf-accent);
+}
+
+.rmf-scheme input {
+	margin-top: 2px !important;
+}
+
+.rmf-scheme span {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.rmf-scheme em {
+	color: var(--rmf-muted);
+	font-size: 12px;
+	font-style: normal;
+}
+
+.rmf-progress {
+	height: 8px;
+	margin: 8px 0;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--rmf-line-soft);
+}
+
+.rmf-progress[hidden] {
+	display: none;
+}
+
+.rmf-progress__bar {
+	width: 0;
+	height: 100%;
+	background: var(--rmf-accent);
+	transition: width 0.3s ease;
+}
+
+.rmf-plan {
+	max-width: 640px;
+}
+
+.rmf-plan .num {
+	width: 80px;
+	text-align: right;
+}
+
+.rmf-ok {
+	color: #00a32a;
+	font-weight: 600;
+}
+
+.rmf-inline-spinner {
+	float: none !important;
+	margin: 0 !important;
+}
+
+/* Schmaler Inhaltsbereich (breite Ordner-Spalte): Suche wie bei schmalen Fenstern unter die Beschriftung. */
+.rmf-main--narrow .mode-grid .attachments-browser .media-toolbar-primary {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 2px;
+}
+
+.rmf-main--narrow .mode-grid .attachments-browser .media-toolbar-primary input[type="search"] {
+	width: 100%;
+	min-width: 0;
+}
+
+/* Griff am rechten Rand der Ordner-Spalte (Breite ziehen, Doppelklick = automatisch) */
+.rmf-resizer {
+	position: absolute;
+	top: 0;
+	right: -5px;
+	z-index: 20;
+	width: 10px;
+	height: 100%;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+.rmf-resizer::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 4px;
+	width: 2px;
+	background: transparent;
+	transition: background-color 0.15s ease;
+}
+
+.rmf-resizer:hover::after,
+.rmf-resizer:focus-visible::after,
+.rmf-resizing .rmf-resizer::after {
+	background: var(--wp-admin-theme-color, #2271b1);
+}
+
+.rmf-resizer:focus-visible {
+	outline: none;
+}
+
+.rmf-resizing {
+	cursor: col-resize;
+	user-select: none;
+}
+
+.rmf-resizing .rmf-sidebar {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rmf-sidebar {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------------ Schmale Bildschirme */
+
+@media screen and (max-width: 960px) {
+	:root {
+		--rmf-side: 232px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.rmf-layout {
+		display: block;
+	}
+
+	.rmf-main > .wrap {
+		margin-left: 0;
+	}
+
+	.rmf-sidebar {
+		display: none;
+		position: static;
+		width: auto;
+		height: auto;
+		max-height: 70vh;
+		margin: 10px 10px 0 0;
+		border: 1px solid var(--rmf-line);
+		border-radius: 8px;
+	}
+
+	.rmf-side-open .rmf-sidebar {
+		display: flex;
+	}
+
+	.rmf-resizer {
+		display: none;
+	}
+
+	.rmf-side-toggle {
+		display: inline-flex !important;
+		align-items: center;
+	}
+
+	.rmf-bar-acts {
+		margin-left: 0;
+	}
+
+	.rmf-tiles {
+		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+		gap: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rmf-mosaic-loading {
+		animation: none;
+	}
+
+	.rmf-tile,
+	.rmf-toast,
+	.rmf-caret .dashicons,
+	.rmf-years-toggle .rmf-chev,
+	.rmf-progress__bar {
+		transition: none;
+	}
+}
+
+/* Filter "Eigenschaften" in der Mediathek-Filterleiste */
+.media-toolbar-secondary label.rmf-prop-label {
+	margin-left: 8px;
+}
+
+/* Verwendet in (Dateidetails) */
+.rmf-usage__list {
+	margin: 0;
+	padding-left: 16px;
+	list-style: disc;
+}
+
+.rmf-usage__list li {
+	margin: 0 0 2px;
+}
+
+.rmf-usage__meta,
+.rmf-usage__more,
+.rmf-usage__none,
+.rmf-usage__loading {
+	color: var(--rmf-muted, #646970);
+	font-size: 12px;
+}
+
+.media-modal .media-frame .rmf-mp-foot .rmf-mp-propbox select.rmf-prop-filter,
+.media-modal .media-frame .rmf-mp-foot .rmf-mp-sortbox select.rmf-sort-filter {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
