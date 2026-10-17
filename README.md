@@ -76,5 +76,5 @@ Recht für Einstellungen, automatisches Sortieren und Zurücksetzen filterbar: `
 ## Repo und Verweise (15.10.2026)
 
 Eigenes privates Repo: https://github.com/Infactionfreddy/royals-media-folders. Tag je Version: `royals-media-folders-<version>`, der Workflow
-`.github/workflows/pruefen.yml` prüft die PHP-Syntax bei jedem Push. Die Klasse `RMF_Folders` wird von Royals AFVD und vom WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` aus dem Theme auf. Rechte über den Filter `royals_media_folders_settings_cap` aus Royals Gruppen & Rechte.
+`.github/workflows/pruefen.yml` prüft die PHP-Syntax bei jedem Push. Ein Tag baut über `.github/workflows/release.yml` ein Release mit `<slug>.zip` (Update-Kanal, mu-Plugin `royals-updater` im Repo `royals-light`); Tags setzt nur Freddy. Die Klasse `RMF_Folders` wird von Royals AFVD und vom WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` aus dem Theme auf. Rechte über den Filter `royals_media_folders_settings_cap` aus Royals Gruppen & Rechte.
 Theme und gebundene Plugins: https://github.com/Infactionfreddy/royals-light.
