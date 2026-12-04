@@ -354,6 +354,11 @@ final class RMF_Search {
 			$found[ (int) $r->post_id ] = true;
 			$how[ (int) $r->post_id ][] = '_thumbnail_id' === $r->meta_key ? __( 'Beitragsbild', 'royals-media-folders' ) : __( 'Feld', 'royals-media-folders' );
 		}
+		// WooCommerce-Produktgalerie: IDs als Liste „12,34,56“ in einem Feld – exakter Vergleich oben findet sie nicht.
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT m.post_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_product_image_gallery' AND FIND_IN_SET( %s, REPLACE( m.meta_value, ' ', '' ) ) AND p.post_type NOT IN ({$types}) AND p.post_status NOT IN ('trash','auto-draft')", (string) $id ) ) as $pid ) { // phpcs:ignore
+			$found[ (int) $pid ] = true;
+			$how[ (int) $pid ][] = __( 'Produktgalerie', 'royals-media-folders' );
+		}
 		$rel     = (string) get_post_meta( $id, '_wp_attached_file', true );
 		$stem    = preg_replace( '/(-scaled)?\.[a-z0-9]+$/i', '', basename( $rel ) );
 		$pattern = '(wp-image-|"(id|mediaId|imgId|logoId|imageId)":)' . $id . '([^0-9]|$)';
