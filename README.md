@@ -1,6 +1,8 @@
-# Royals Medien-Ordner
+# WP Medien-Ordner
 
-Ordner für die Mediathek von potsdamroyals.de. Eigenes Plugin, keine Fremdbibliotheken, keine externen Aufrufe.
+(bis 1.1.0 „Royals Medien-Ordner“)
+
+Ordner für die Mediathek, für jede WordPress-Seite (auch mit WooCommerce). Eigenes Plugin, keine Fremdbibliotheken, keine externen Aufrufe.
 
 ## Was es tut
 
@@ -78,3 +80,9 @@ Recht für Einstellungen, automatisches Sortieren und Zurücksetzen filterbar: `
 Eigenes privates Repo: https://github.com/Infactionfreddy/royals-media-folders. Tag je Version: `royals-media-folders-<version>`, der Workflow
 `.github/workflows/pruefen.yml` prüft die PHP-Syntax bei jedem Push. Ein Tag baut über `.github/workflows/release.yml` ein Release mit `<slug>.zip` (Update-Kanal, mu-Plugin `royals-updater` im Repo `royals-light`); Tags setzt nur Freddy. Die Klasse `RMF_Folders` wird von Royals AFVD und vom WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` aus dem Theme auf. Rechte über den Filter `royals_media_folders_settings_cap` aus Royals Gruppen & Rechte.
 Theme und gebundene Plugins: https://github.com/Infactionfreddy/royals-light.
+
+## 1.1.1 (04.12.2026) – allgemeines Plugin
+- Neuer Name „WP Medien-Ordner“, Ordner `wp-medien-ordner`, Repo `Infactionfreddy/wp-medien-ordner` (öffentlich). Ordner, Zuordnungen und Einstellungen bleiben.
+- Übernimmt beim Aktivieren eine alte Kopie `royals-media-folders` (still deaktivieren, Ordner löschen ohne `uninstall.php`). Alte Kopie **nicht** über „Löschen“ in WordPress entfernen.
+- „Verwendet in“ erkennt Bilder in WooCommerce-Produktgalerien („Produktgalerie“). Variantenbilder wurden schon als Beitragsbild erkannt.
+- GitHub: PHPStan, Semgrep, WPCS, Release über Tag `wp-medien-ordner-<version>`.
