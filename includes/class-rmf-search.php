@@ -331,6 +331,7 @@ final class RMF_Search {
 		echo '<label for="rmf-prop-filter" class="screen-reader-text">' . esc_html__( 'Nach Eigenschaft filtern', 'royals-media-folders' ) . '</label>';
 		echo '<select name="rmf_prop" id="rmf-prop-filter"><option value="">' . esc_html__( 'Alle Eigenschaften', 'royals-media-folders' ) . '</option>';
 		foreach ( self::props() as $key => $label ) {
+			// nosemgrep: php.lang.security.injection.echoed-request.echoed-request -- Ausgabe ist escaped (esc_attr/esc_html/int)
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $cur, $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
@@ -352,6 +353,11 @@ final class RMF_Search {
 		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT m.post_id, m.meta_key FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_value = %s AND p.post_type NOT IN ({$types}) AND p.post_status NOT IN ('trash','auto-draft') AND ( m.meta_key IN ('" . implode( "','", array_map( 'esc_sql', self::ID_META_KEYS ) ) . "') OR m.meta_key REGEXP %s )", (string) $id, self::ID_META_PATTERN ) ) as $r ) { // phpcs:ignore
 			$found[ (int) $r->post_id ] = true;
 			$how[ (int) $r->post_id ][] = '_thumbnail_id' === $r->meta_key ? __( 'Beitragsbild', 'royals-media-folders' ) : __( 'Feld', 'royals-media-folders' );
+		}
+		// WooCommerce-Produktgalerie: IDs als Liste „12,34,56“ in einem Feld – exakter Vergleich oben findet sie nicht.
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT m.post_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_product_image_gallery' AND FIND_IN_SET( %s, REPLACE( m.meta_value, ' ', '' ) ) AND p.post_type NOT IN ({$types}) AND p.post_status NOT IN ('trash','auto-draft')", (string) $id ) ) as $pid ) { // phpcs:ignore
+			$found[ (int) $pid ] = true;
+			$how[ (int) $pid ][] = __( 'Produktgalerie', 'royals-media-folders' );
 		}
 		$rel     = (string) get_post_meta( $id, '_wp_attached_file', true );
 		$stem    = preg_replace( '/(-scaled)?\.[a-z0-9]+$/i', '', basename( $rel ) );

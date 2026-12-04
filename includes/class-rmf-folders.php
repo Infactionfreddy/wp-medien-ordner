@@ -263,6 +263,7 @@ final class RMF_Folders {
 			return array();
 		}
 		sort( $ids );
+		// nosemgrep: php.lang.security.weak-crypto.weak-crypto -- md5 nur als Cache-Schlüssel/Datei-Fingerabdruck, nicht für Sicherheit
 		$key    = 'previews:' . md5( implode( ',', $ids ) ) . ':' . wp_cache_get_last_changed( 'terms' ) . ':' . wp_cache_get_last_changed( 'posts' );
 		$cached = wp_cache_get( $key, 'royals_media_folders' );
 		if ( is_array( $cached ) ) {

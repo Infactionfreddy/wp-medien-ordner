@@ -1,6 +1,8 @@
-# Royals Medien-Ordner
+# WP Medien-Ordner
 
-Ordner für die Mediathek von potsdamroyals.de. Eigenes Plugin, keine Fremdbibliotheken, keine externen Aufrufe.
+(bis 1.1.0 „Royals Medien-Ordner“)
+
+Ordner für die Mediathek, für jede WordPress-Seite (auch mit WooCommerce). Eigenes Plugin, keine Fremdbibliotheken, keine externen Aufrufe.
 
 ## Was es tut
 
@@ -35,11 +37,11 @@ Dateien auf dem Server werden **nie** verschoben, umbenannt oder gelöscht. URLs
 WP-CLI:
 
 ```bash
-wp royals-media stats
-wp royals-media sort --scheme=post --dry-run   # date | type | post
-wp royals-media sort --scheme=post
-wp royals-media index [--all]                   # Such-Index (Format, lange Kante, Dateigröße)
-wp royals-media reset --yes                     # alle Ordner weg, Dateien bleiben
+wp medien-ordner stats
+wp medien-ordner sort --scheme=post --dry-run   # date | type | post
+wp medien-ordner sort --scheme=post
+wp medien-ordner index [--all]                   # Such-Index (Format, lange Kante, Dateigröße)
+wp medien-ordner reset --yes                     # alle Ordner weg, Dateien bleiben
 ```
 
 ## Deinstallation
@@ -68,13 +70,19 @@ Recht für Einstellungen, automatisches Sortieren und Zurücksetzen filterbar: `
 - **Filter „Eigenschaften“** (`rmf_prop`): Querformat, Hochformat, Quadratisch, Panorama/Banner (Seitenverhältnis ≥ 2,2), Groß (lange Kante ≥ 1920 px), Klein (< 600 px), Ohne Alt-Text. Raster: Filterleiste; Medien-Dialog: unten in der Ordner-Spalte; Liste: Auswahlfeld.
 - **Sortierungen** (`rmf_sort`): größte Datei, größte Abmessung, Dateiname A–Z. Im Raster mit `orderby=post__in`, damit der Browser die Server-Reihenfolge nicht nachsortiert. Liste: sortierbare Spalten „Maße“ und „Größe“.
 - **Verwendet in** (Dateidetails): Beitragsbild, Theme-Felder (`banner_image`, `feature_image`, `*_image`, `*_logo` …), Inhalt (ID oder Dateiname), Theme-Einstellungen, Website-Icon. Im Medien-Dialog per REST `GET royals-media/v1/usage?id=` nachgeladen (Recht: `edit_post` auf die Datei), damit nicht jede Datei der Abfrage Suchanfragen auslöst.
-- **Index** je Datei: `_rmf_shape`, `_rmf_long`, `_rmf_bytes`, gepflegt über `wp_update_attachment_metadata`/`add_attachment`; Bestand beim ersten Admin-Aufruf (Stapel, max. 5 s) oder `wp royals-media index`.
+- **Index** je Datei: `_rmf_shape`, `_rmf_long`, `_rmf_bytes`, gepflegt über `wp_update_attachment_metadata`/`add_attachment`; Bestand beim ersten Admin-Aufruf (Stapel, max. 5 s) oder `wp medien-ordner index`.
 - **Zähler** ignorieren zusammengeführte Kopien aus Royals WebP-Konverter › Duplikate (`_royals_alias_of`).
 - **Verschieben ohne Neuladen:** Dateien, die die aktuelle Ansicht verlassen, werden ausgeblendet und aus Sammlung und Abfrage entfernt (vorher blieben sie gedimmt stehen). Damit beim Weiterscrollen nichts übersprungen wird, lädt die Abfrage danach mit `post__not_in` (alle geladenen IDs) statt mit Seitennummer nach. Gilt auch für die Ordner-Spalte im Medien-Dialog (vorher: komplette Liste neu geladen). Getestet: 117 Dateien, 3 verschoben, gescrollt → 114 von 114, keine fehlt, keine doppelt.
 - **Ordner-Spalte breiter:** automatisch nach dem längsten sichtbaren Namen (gemessen per Range-Breite, schrumpft beim Zuklappen wieder) oder von Hand ziehen (`localStorage` `rmf-side-width`, Pfeiltasten ±16 px, Enter/Doppelklick = automatisch). Abgeschnittene Namen zeigen den vollen Namen als Tooltip. Ist der Inhaltsbereich dadurch schmaler als 900 px, stapelt die Mediathek-Leiste Beschriftung und Suchfeld (Core macht das nur nach Fensterbreite).
 
-## Repo und Verweise (15.10.2026)
+## Repo und Verweise (04.12.2026)
 
-Eigenes privates Repo: https://github.com/Infactionfreddy/royals-media-folders. Tag je Version: `royals-media-folders-<version>`, der Workflow
-`.github/workflows/pruefen.yml` prüft die PHP-Syntax bei jedem Push. Ein Tag baut über `.github/workflows/release.yml` ein Release mit `<slug>.zip` (Update-Kanal, mu-Plugin `royals-updater` im Repo `royals-light`); Tags setzt nur Freddy. Die Klasse `RMF_Folders` wird von Royals AFVD und vom WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` aus dem Theme auf. Rechte über den Filter `royals_media_folders_settings_cap` aus Royals Gruppen & Rechte.
-Theme und gebundene Plugins: https://github.com/Infactionfreddy/royals-light.
+https://github.com/Infactionfreddy/wp-medien-ordner (öffentlich). Tag je Version: `wp-medien-ordner-<version>`. `.github/workflows/pruefen.yml` prüft jeden Push und Pull-Request (PHP-Syntax 7.4/8.4, WordPress-Sicherheitsregeln, PHPStan, Semgrep, Tests). Ein Tag auf `main` baut über `.github/workflows/release.yml` ein Release mit `wp-medien-ordner.zip`; Seiten mit dem Plugin „WP Update-Kanal“ bekommen es als Update angezeigt. Sicherheitslücken bitte nur über „Report a vulnerability“ melden (siehe SECURITY.md).
+Die Klasse `RMF_Folders` wird von Royals AFVD und vom WP WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` auf, falls vorhanden. Rechte über den Filter `royals_media_folders_settings_cap`.
+
+## 1.1.1 (04.12.2026) – allgemeines Plugin
+- WP-CLI heißt jetzt `wp medien-ordner` (der alte Name läuft weiter).
+- Neuer Name „WP Medien-Ordner“, Ordner `wp-medien-ordner`, Repo `Infactionfreddy/wp-medien-ordner` (öffentlich). Ordner, Zuordnungen und Einstellungen bleiben.
+- Übernimmt beim Aktivieren eine alte Kopie `royals-media-folders` (still deaktivieren, Ordner löschen ohne `uninstall.php`). Alte Kopie **nicht** über „Löschen“ in WordPress entfernen.
+- „Verwendet in“ erkennt Bilder in WooCommerce-Produktgalerien („Produktgalerie“). Variantenbilder wurden schon als Beitragsbild erkannt.
+- GitHub: PHPStan, Semgrep, WPCS, Release über Tag `wp-medien-ordner-<version>`.
