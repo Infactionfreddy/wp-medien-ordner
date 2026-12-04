@@ -331,6 +331,7 @@ final class RMF_Search {
 		echo '<label for="rmf-prop-filter" class="screen-reader-text">' . esc_html__( 'Nach Eigenschaft filtern', 'royals-media-folders' ) . '</label>';
 		echo '<select name="rmf_prop" id="rmf-prop-filter"><option value="">' . esc_html__( 'Alle Eigenschaften', 'royals-media-folders' ) . '</option>';
 		foreach ( self::props() as $key => $label ) {
+			// nosemgrep: php.lang.security.injection.echoed-request.echoed-request -- Ausgabe ist escaped (esc_attr/esc_html/int)
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $cur, $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
