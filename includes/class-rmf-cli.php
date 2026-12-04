@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: wp royals-media stats|sort|index|reset
+ * WP-CLI: wp medien-ordner stats|sort|index|reset
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ final class RMF_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp royals-media stats
+	 *     wp medien-ordner stats
 	 */
 	public function stats() {
 		$c = RMF_Folders::counts();
@@ -37,8 +37,8 @@ final class RMF_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp royals-media sort --scheme=post --dry-run
-	 *     wp royals-media sort --scheme=post
+	 *     wp medien-ordner sort --scheme=post --dry-run
+	 *     wp medien-ordner sort --scheme=post
 	 */
 	public function sort( $args, $assoc ) {
 		$scheme = isset( $assoc['scheme'] ) ? (string) $assoc['scheme'] : '';

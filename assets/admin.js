@@ -1,5 +1,5 @@
 /**
- * Royals Medien-Ordner: Oberflaeche fuer Mediathek (Raster + Liste), Medien-Dialog und Einstellungsseite.
+ * WP Medien-Ordner: Oberflaeche fuer Mediathek (Raster + Liste), Medien-Dialog und Einstellungsseite.
  * Ohne Build-Schritt und ohne Fremdbibliotheken: jQuery, wp.media (Core) und wp.apiFetch.
  */
 ( function ( $, wp, RMF ) {
@@ -1945,7 +1945,7 @@
 				}
 			} catch ( err ) {
 				if ( window.console ) {
-					window.console.warn( 'Royals Medien-Ordner:', err );
+					window.console.warn( 'WP Medien-Ordner:', err );
 				}
 			}
 		};

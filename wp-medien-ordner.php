@@ -1,9 +1,11 @@
 <?php
 /**
  * Plugin Name: WP Medien-Ordner
- * Description: Ordner für die Mediathek: Ordnerbaum mit Drag & Drop (Raster- und Listenansicht), Ordner-Kacheln mit Bildvorschau, intelligente Ansichten (Ohne Ordner, Ohne Beitrag, Jahre), Sortierung und automatisches Einsortieren nach Datum, Verwendung oder Beitrag. Erweiterte Suche (Alt-Text, Dateiname, Beitragstitel, Ordner), Filter nach Format/Größe/Alt-Text, Sortierung nach Dateigröße/Abmessung/Dateiname, „Verwendet in“. Ordner-Filter im Medien-Dialog, Uploads landen im aktiven Ordner. Es werden nie Dateien verschoben oder gelöscht, Ordner sind reine Zuordnungen. Menü: Medien › Ordner & Sortierung. WP-CLI: wp royals-media stats|sort|index|reset.
+ * Description: Ordner für die Mediathek: Ordnerbaum mit Drag & Drop (Raster- und Listenansicht), Ordner-Kacheln mit Bildvorschau, intelligente Ansichten (Ohne Ordner, Ohne Beitrag, Jahre), Sortierung und automatisches Einsortieren nach Datum, Verwendung oder Beitrag. Erweiterte Suche (Alt-Text, Dateiname, Beitragstitel, Ordner), Filter nach Format/Größe/Alt-Text, Sortierung nach Dateigröße/Abmessung/Dateiname, „Verwendet in“. Ordner-Filter im Medien-Dialog, Uploads landen im aktiven Ordner. Es werden nie Dateien verschoben oder gelöscht, Ordner sind reine Zuordnungen. Menü: Medien › Ordner & Sortierung. WP-CLI: wp medien-ordner stats|sort|index|reset.
  * Version: 1.1.1
- * Author: Potsdam Royals
+ * Author: infactionfreddy
+ * Author URI: https://github.com/Infactionfreddy
+ * Plugin URI: https://github.com/Infactionfreddy/wp-medien-ordner
  * Requires PHP: 7.4
  * Requires at least: 6.4
  * Text Domain: royals-media-folders
@@ -58,5 +60,6 @@ if ( is_admin() ) {
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once RMF_DIR . 'includes/class-rmf-cli.php';
-	WP_CLI::add_command( 'royals-media', 'RMF_CLI' );
+	WP_CLI::add_command( 'medien-ordner', 'RMF_CLI' );
+	WP_CLI::add_command( 'royals-media', 'RMF_CLI' ); // alter Name, läuft weiter
 }

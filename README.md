@@ -37,11 +37,11 @@ Dateien auf dem Server werden **nie** verschoben, umbenannt oder gelöscht. URLs
 WP-CLI:
 
 ```bash
-wp royals-media stats
-wp royals-media sort --scheme=post --dry-run   # date | type | post
-wp royals-media sort --scheme=post
-wp royals-media index [--all]                   # Such-Index (Format, lange Kante, Dateigröße)
-wp royals-media reset --yes                     # alle Ordner weg, Dateien bleiben
+wp medien-ordner stats
+wp medien-ordner sort --scheme=post --dry-run   # date | type | post
+wp medien-ordner sort --scheme=post
+wp medien-ordner index [--all]                   # Such-Index (Format, lange Kante, Dateigröße)
+wp medien-ordner reset --yes                     # alle Ordner weg, Dateien bleiben
 ```
 
 ## Deinstallation
@@ -70,7 +70,7 @@ Recht für Einstellungen, automatisches Sortieren und Zurücksetzen filterbar: `
 - **Filter „Eigenschaften“** (`rmf_prop`): Querformat, Hochformat, Quadratisch, Panorama/Banner (Seitenverhältnis ≥ 2,2), Groß (lange Kante ≥ 1920 px), Klein (< 600 px), Ohne Alt-Text. Raster: Filterleiste; Medien-Dialog: unten in der Ordner-Spalte; Liste: Auswahlfeld.
 - **Sortierungen** (`rmf_sort`): größte Datei, größte Abmessung, Dateiname A–Z. Im Raster mit `orderby=post__in`, damit der Browser die Server-Reihenfolge nicht nachsortiert. Liste: sortierbare Spalten „Maße“ und „Größe“.
 - **Verwendet in** (Dateidetails): Beitragsbild, Theme-Felder (`banner_image`, `feature_image`, `*_image`, `*_logo` …), Inhalt (ID oder Dateiname), Theme-Einstellungen, Website-Icon. Im Medien-Dialog per REST `GET royals-media/v1/usage?id=` nachgeladen (Recht: `edit_post` auf die Datei), damit nicht jede Datei der Abfrage Suchanfragen auslöst.
-- **Index** je Datei: `_rmf_shape`, `_rmf_long`, `_rmf_bytes`, gepflegt über `wp_update_attachment_metadata`/`add_attachment`; Bestand beim ersten Admin-Aufruf (Stapel, max. 5 s) oder `wp royals-media index`.
+- **Index** je Datei: `_rmf_shape`, `_rmf_long`, `_rmf_bytes`, gepflegt über `wp_update_attachment_metadata`/`add_attachment`; Bestand beim ersten Admin-Aufruf (Stapel, max. 5 s) oder `wp medien-ordner index`.
 - **Zähler** ignorieren zusammengeführte Kopien aus Royals WebP-Konverter › Duplikate (`_royals_alias_of`).
 - **Verschieben ohne Neuladen:** Dateien, die die aktuelle Ansicht verlassen, werden ausgeblendet und aus Sammlung und Abfrage entfernt (vorher blieben sie gedimmt stehen). Damit beim Weiterscrollen nichts übersprungen wird, lädt die Abfrage danach mit `post__not_in` (alle geladenen IDs) statt mit Seitennummer nach. Gilt auch für die Ordner-Spalte im Medien-Dialog (vorher: komplette Liste neu geladen). Getestet: 117 Dateien, 3 verschoben, gescrollt → 114 von 114, keine fehlt, keine doppelt.
 - **Ordner-Spalte breiter:** automatisch nach dem längsten sichtbaren Namen (gemessen per Range-Breite, schrumpft beim Zuklappen wieder) oder von Hand ziehen (`localStorage` `rmf-side-width`, Pfeiltasten ±16 px, Enter/Doppelklick = automatisch). Abgeschnittene Namen zeigen den vollen Namen als Tooltip. Ist der Inhaltsbereich dadurch schmaler als 900 px, stapelt die Mediathek-Leiste Beschriftung und Suchfeld (Core macht das nur nach Fensterbreite).
