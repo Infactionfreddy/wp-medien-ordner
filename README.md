@@ -81,6 +81,7 @@ https://github.com/Infactionfreddy/wp-medien-ordner (öffentlich). Tag je Versio
 Die Klasse `RMF_Folders` wird von Royals AFVD und vom WP WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` auf, falls vorhanden. Rechte über den Filter `royals_media_folders_settings_cap`.
 
 ## 1.1.1 (04.12.2026) – allgemeines Plugin
+- WP-CLI heißt jetzt `wp medien-ordner` (der alte Name läuft weiter).
 - Neuer Name „WP Medien-Ordner“, Ordner `wp-medien-ordner`, Repo `Infactionfreddy/wp-medien-ordner` (öffentlich). Ordner, Zuordnungen und Einstellungen bleiben.
 - Übernimmt beim Aktivieren eine alte Kopie `royals-media-folders` (still deaktivieren, Ordner löschen ohne `uninstall.php`). Alte Kopie **nicht** über „Löschen“ in WordPress entfernen.
 - „Verwendet in“ erkennt Bilder in WooCommerce-Produktgalerien („Produktgalerie“). Variantenbilder wurden schon als Beitragsbild erkannt.
