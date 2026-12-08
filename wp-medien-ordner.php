@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: WP Medien-Ordner
- * Description: Ordner für die Mediathek: Ordnerbaum mit Drag & Drop (Raster- und Listenansicht), Ordner-Kacheln mit Bildvorschau, intelligente Ansichten (Ohne Ordner, Ohne Beitrag, Jahre), Sortierung und automatisches Einsortieren nach Datum, Verwendung oder Beitrag. Erweiterte Suche (Alt-Text, Dateiname, Beitragstitel, Ordner), Filter nach Format/Größe/Alt-Text, Sortierung nach Dateigröße/Abmessung/Dateiname, „Verwendet in“. Ordner-Filter im Medien-Dialog, Uploads landen im aktiven Ordner. Es werden nie Dateien verschoben oder gelöscht, Ordner sind reine Zuordnungen. Menü: Medien › Ordner & Sortierung. WP-CLI: wp medien-ordner stats|sort|index|reset.
+ * Description: Ordner, Sortierung und erweiterte Suche für die Mediathek, ohne Dateien zu verschieben (Medien → Ordner & Sortierung).
  * Version: 1.2.0
  * Author: infactionfreddy
  * Author URI: https://github.com/Infactionfreddy
