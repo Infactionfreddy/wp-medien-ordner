@@ -353,7 +353,7 @@ final class RMF_Admin {
 
 	public function menu() {
 		add_media_page(
-			__( 'Medien-Ordner: Ordner & Sortierung', 'royals-media-folders' ),
+			__( 'Ordner & Sortierung', 'royals-media-folders' ),
 			__( 'Ordner & Sortierung', 'royals-media-folders' ),
 			RMF_Folders::settings_cap(),
 			self::PAGE,
