@@ -52,7 +52,14 @@ final class RMF_Admin {
 			$this->assets( $mode );
 		} elseif ( 'media_page_' . self::PAGE === $hook ) {
 			$this->assets( 'settings' );
+			wp_enqueue_style( 'wp-plg', RMF_URL . 'assets/wp-plg.css', array(), RMF_VERSION );
 		}
+	}
+
+	/** Einheitlicher Fuß (Name, Version, Update-URI aus dem Plugin-Kopf). */
+	private function fuss() {
+		$k = get_file_data( RMF_FILE, array( 'n' => 'Plugin Name', 'v' => 'Version', 'u' => 'Update URI' ) );
+		printf( '<p class="wp-plg-fuss">%s %s · infactionfreddy · <a href="%s" target="_blank" rel="noopener">GitHub</a></p>', esc_html( $k['n'] ), esc_html( $k['v'] ), esc_url( $k['u'] ) );
 	}
 
 	/** Medien-Dialog auf allen anderen Seiten (Beitrag bearbeiten, Beitragsbild, ...). */
@@ -387,8 +394,8 @@ final class RMF_Admin {
 		$folders = count( RMF_Folders::all() );
 		$schemes = RMF_Autosort::schemes();
 		?>
-		<div class="wrap rmf-settings">
-			<h1><?php esc_html_e( 'Medien-Ordner: Ordner & Sortierung', 'royals-media-folders' ); ?></h1>
+		<div class="wrap rmf-settings wp-plg">
+			<h1><?php esc_html_e( 'Ordner & Sortierung', 'royals-media-folders' ); ?></h1>
 			<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Einstellungen gespeichert.', 'royals-media-folders' ); ?></p></div>
 			<?php endif; ?>
@@ -475,6 +482,7 @@ final class RMF_Admin {
 			<p class="description">
 				<?php esc_html_e( 'WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post [--dry-run] · wp medien-ordner reset --yes', 'royals-media-folders' ); ?>
 			</p>
+			<?php $this->fuss(); ?>
 		</div>
 		<?php
 	}
