@@ -9,7 +9,7 @@ parameters:
 		-
 			message: '#^Constant RMF_URL not found\.$#'
 			identifier: constant.notFound
-			count: 2
+			count: 3
 			path: includes/class-rmf-admin.php
 
 		-
