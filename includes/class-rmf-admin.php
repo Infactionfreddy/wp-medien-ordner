@@ -480,7 +480,7 @@ final class RMF_Admin {
 			</div>
 
 			<p class="description">
-				<?php esc_html_e( 'WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post [--dry-run] · wp medien-ordner reset --yes', 'royals-media-folders' ); ?>
+				<?php esc_html_e( 'WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post|kind|shop [--dry-run] · wp medien-ordner reset --yes', 'royals-media-folders' ); ?>
 			</p>
 			<?php $this->fuss(); ?>
 		</div>

@@ -30,7 +30,7 @@ final class RMF_CLI {
 	 * ## OPTIONS
 	 *
 	 * --scheme=<scheme>
-	 * : date (Jahr/Monat), type (Verwendung/Jahr) oder post (Verwendung/Beitrag).
+	 * : date (Jahr/Monat), type (Verwendung/Jahr), post (Verwendung/Beitrag), kind (Dateityp/Jahr) oder shop (Produkte/Kategorie).
 	 *
 	 * [--dry-run]
 	 * : Nur anzeigen, was passieren wuerde.

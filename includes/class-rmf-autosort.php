@@ -6,6 +6,8 @@
  *  date  Jahr / Monat                         2024 / 03 März
  *  type  Verwendung / Jahr                    News / 2024, Seiten / 2021, Ohne Beitrag / 2020
  *  post  Verwendung / (Jahr /) Beitragstitel  News / 2024 / Spielbericht ..., Seiten / GFL
+ *  kind  Dateityp / Jahr                      Bilder / 2024, Videos / 2023, Dokumente / 2022
+ *  shop  Shop: Produkte / Kategorie, sonst wie type   Produkte / Trikots, News / 2024
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,6 +35,14 @@ final class RMF_Autosort {
 				'label'   => __( 'Nach Beitrag', 'royals-media-folders' ),
 				'example' => __( 'News › 2024 › Spielbericht … · Seiten › GFL · Teams › Herren', 'royals-media-folders' ),
 			),
+			'kind' => array(
+				'label'   => __( 'Nach Dateityp', 'royals-media-folders' ),
+				'example' => __( 'Bilder › 2024 · Videos › 2023 · Dokumente › 2022', 'royals-media-folders' ),
+			),
+			'shop' => array(
+				'label'   => __( 'Nach Shop-Bereich', 'royals-media-folders' ),
+				'example' => __( 'Produkte › Trikots · Produkte › Caps · News › 2024 · Ohne Beitrag › 2020', 'royals-media-folders' ),
+			),
 		);
 	}
 
@@ -56,7 +66,7 @@ final class RMF_Autosort {
 			$where = $wpdb->prepare( 'a.ID = %d', (int) $only );
 		}
 		$sql = $wpdb->prepare(
-			"SELECT a.ID, a.post_date, a.post_parent, p.post_type AS ptype, p.post_title AS ptitle, p.post_date AS pdate, p.post_status AS pstatus
+			"SELECT a.ID, a.post_date, a.post_parent, a.post_mime_type AS mime, p.post_type AS ptype, p.post_title AS ptitle, p.post_date AS pdate, p.post_status AS pstatus
 			FROM {$wpdb->posts} a
 			LEFT JOIN {$wpdb->posts} p ON p.ID = a.post_parent
 			WHERE a.post_type = 'attachment' AND a.post_status IN ('inherit','private') AND {$where}
@@ -112,12 +122,35 @@ final class RMF_Autosort {
 		return (string) apply_filters( 'royals_media_folders_type_label', $label, $type );
 	}
 
+	public static function kind_label( $mime ) {
+		$main = strstr( $mime, '/', true );
+		$map  = array(
+			'image' => __( 'Bilder', 'royals-media-folders' ),
+			'video' => __( 'Videos', 'royals-media-folders' ),
+			'audio' => __( 'Audio', 'royals-media-folders' ),
+		);
+		return isset( $map[ $main ] ) ? $map[ $main ] : __( 'Dokumente', 'royals-media-folders' );
+	}
+
+	/** Name der ersten Produktkategorie (Cache je Produkt, ein Stapel hat viele Bilder je Produkt). */
+	private static function product_category( $product_id ) {
+		static $cache = array();
+		if ( ! isset( $cache[ $product_id ] ) ) {
+			$terms                = taxonomy_exists( 'product_cat' ) ? get_the_terms( $product_id, 'product_cat' ) : false;
+			$cache[ $product_id ] = ( is_array( $terms ) && $terms ) ? wp_specialchars_decode( $terms[0]->name, ENT_QUOTES ) : __( 'Ohne Kategorie', 'royals-media-folders' );
+		}
+		return $cache[ $product_id ];
+	}
+
 	/** Zielpfad (Liste von Ordnernamen) fuer eine Datei. */
 	public static function path_for( $row, $scheme ) {
 		$year  = substr( (string) $row->post_date, 0, 4 );
 		$month = (int) substr( (string) $row->post_date, 5, 2 );
 		if ( 'date' === $scheme ) {
 			return array( $year, sprintf( '%02d %s', $month, self::month_name( $month ) ) );
+		}
+		if ( 'kind' === $scheme ) {
+			return array( self::kind_label( (string) $row->mime ), $year );
 		}
 		$valid = ! empty( $row->ptype )
 			&& ! in_array( $row->ptype, array( 'attachment', 'revision', 'nav_menu_item' ), true )
@@ -126,6 +159,13 @@ final class RMF_Autosort {
 			return array( __( 'Ohne Beitrag', 'royals-media-folders' ), $year );
 		}
 		$label = self::type_label( $row->ptype );
+		if ( 'shop' === $scheme ) {
+			// Produktbilder nach Produktkategorie, alles andere wie „Nach Verwendung“.
+			if ( 'product' === $row->ptype || 'product_variation' === $row->ptype ) {
+				return array( $label, self::product_category( (int) $row->post_parent ) );
+			}
+			return array( $label, $year );
+		}
 		if ( 'type' === $scheme ) {
 			return array( $label, $year );
 		}
