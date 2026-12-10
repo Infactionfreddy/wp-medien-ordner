@@ -132,6 +132,34 @@ final class RMF_Autosort {
 		return isset( $map[ $main ] ) ? $map[ $main ] : __( 'Dokumente', 'royals-media-folders' );
 	}
 
+	/**
+	 * Produkt, in dem ein Bild verwendet wird (Hauptbild, Galerie, Variantenbild). Bilder aus der Mediathek
+	 * haben keinen Elternbeitrag, deshalb zaehlt die Verwendung. Einmal je Anfrage aufgebaut.
+	 */
+	private static function product_of( $attachment_id ) {
+		static $map = null;
+		if ( null === $map ) {
+			global $wpdb;
+			$map  = array();
+			$rows = $wpdb->get_results(
+				"SELECT m.meta_key, m.meta_value, IF(p.post_type = 'product_variation', p.post_parent, p.ID) AS pid
+				FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id
+				WHERE p.post_type IN ('product','product_variation') AND p.post_status NOT IN ('trash','auto-draft')
+				AND m.meta_key IN ('_thumbnail_id','_product_image_gallery') AND m.meta_value <> ''
+				ORDER BY p.post_type = 'product' DESC, p.ID ASC"
+			);
+			foreach ( (array) $rows as $r ) {
+				$ids = '_thumbnail_id' === $r->meta_key ? array( (int) $r->meta_value ) : array_map( 'intval', explode( ',', $r->meta_value ) );
+				foreach ( $ids as $id ) {
+					if ( $id > 0 && $r->pid && ! isset( $map[ $id ] ) ) {
+						$map[ $id ] = (int) $r->pid;
+					}
+				}
+			}
+		}
+		return isset( $map[ $attachment_id ] ) ? $map[ $attachment_id ] : 0;
+	}
+
 	/** Name der ersten Produktkategorie (Cache je Produkt, ein Stapel hat viele Bilder je Produkt). */
 	private static function product_category( $product_id ) {
 		static $cache = array();
@@ -156,10 +184,17 @@ final class RMF_Autosort {
 			&& ! in_array( $row->ptype, array( 'attachment', 'revision', 'nav_menu_item' ), true )
 			&& ! in_array( $row->pstatus, array( 'trash', 'auto-draft' ), true );
 		if ( ! $valid ) {
+			if ( 'shop' === $scheme && self::product_of( (int) $row->ID ) ) {
+				return array( self::type_label( 'product' ), self::product_category( self::product_of( (int) $row->ID ) ) );
+			}
 			return array( __( 'Ohne Beitrag', 'royals-media-folders' ), $year );
 		}
 		$label = self::type_label( $row->ptype );
 		if ( 'shop' === $scheme ) {
+			$pid = self::product_of( (int) $row->ID );
+			if ( $pid ) {
+				return array( self::type_label( 'product' ), self::product_category( $pid ) );
+			}
 			// Produktbilder nach Produktkategorie, alles andere wie „Nach Verwendung“.
 			if ( 'product' === $row->ptype || 'product_variation' === $row->ptype ) {
 				return array( $label, self::product_category( (int) $row->post_parent ) );
@@ -315,7 +350,12 @@ final class RMF_Autosort {
 		if ( ! $rows ) {
 			return;
 		}
-		$target = RMF_Folders::ensure_path( self::path_for( $rows[0], $scheme ) );
+		$path = self::path_for( $rows[0], $scheme );
+		// Shop: ein frisches Bild ist noch in keinem Produkt, nicht in „Ohne Beitrag“ ablegen, sondern spaeter beim Einsortieren zuordnen.
+		if ( 'shop' === $scheme && __( 'Ohne Beitrag', 'royals-media-folders' ) === $path[0] ) {
+			return;
+		}
+		$target = RMF_Folders::ensure_path( $path );
 		if ( ! is_wp_error( $target ) && $target ) {
 			wp_set_object_terms( (int) $post_id, array( (int) $target ), RMF_Folders::TAX, false );
 		}
