@@ -48,13 +48,13 @@ final class RMF_Search {
 	/** Filter "Eigenschaften": Schluessel => Bezeichnung. */
 	public static function props() {
 		return array(
-			'landscape' => __( 'Querformat', 'royals-media-folders' ),
-			'portrait'  => __( 'Hochformat', 'royals-media-folders' ),
-			'square'    => __( 'Quadratisch', 'royals-media-folders' ),
-			'panorama'  => __( 'Panorama / Banner', 'royals-media-folders' ),
-			'large'     => __( 'Groß (ab 1920 px)', 'royals-media-folders' ),
-			'small'     => __( 'Klein (unter 600 px)', 'royals-media-folders' ),
-			'noalt'     => __( 'Ohne Alt-Text', 'royals-media-folders' ),
+			'landscape' => __( 'Querformat', 'wp-medien-ordner' ),
+			'portrait'  => __( 'Hochformat', 'wp-medien-ordner' ),
+			'square'    => __( 'Quadratisch', 'wp-medien-ordner' ),
+			'panorama'  => __( 'Panorama / Banner', 'wp-medien-ordner' ),
+			'large'     => __( 'Groß (ab 1920 px)', 'wp-medien-ordner' ),
+			'small'     => __( 'Klein (unter 600 px)', 'wp-medien-ordner' ),
+			'noalt'     => __( 'Ohne Alt-Text', 'wp-medien-ordner' ),
 		);
 	}
 
@@ -300,8 +300,8 @@ final class RMF_Search {
 		foreach ( $cols as $key => $label ) {
 			$out[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$out['rmf_dims']  = __( 'Maße', 'royals-media-folders' );
-				$out['rmf_bytes'] = __( 'Größe', 'royals-media-folders' );
+				$out['rmf_dims']  = __( 'Maße', 'wp-medien-ordner' );
+				$out['rmf_bytes'] = __( 'Größe', 'wp-medien-ordner' );
 			}
 		}
 		return $out;
@@ -328,8 +328,8 @@ final class RMF_Search {
 			return;
 		}
 		$cur = isset( $_GET['rmf_prop'] ) ? sanitize_key( wp_unslash( $_GET['rmf_prop'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		echo '<label for="rmf-prop-filter" class="screen-reader-text">' . esc_html__( 'Nach Eigenschaft filtern', 'royals-media-folders' ) . '</label>';
-		echo '<select name="rmf_prop" id="rmf-prop-filter"><option value="">' . esc_html__( 'Alle Eigenschaften', 'royals-media-folders' ) . '</option>';
+		echo '<label for="rmf-prop-filter" class="screen-reader-text">' . esc_html__( 'Nach Eigenschaft filtern', 'wp-medien-ordner' ) . '</label>';
+		echo '<select name="rmf_prop" id="rmf-prop-filter"><option value="">' . esc_html__( 'Alle Eigenschaften', 'wp-medien-ordner' ) . '</option>';
 		foreach ( self::props() as $key => $label ) {
 			// nosemgrep: php.lang.security.injection.echoed-request.echoed-request -- Ausgabe ist escaped (esc_attr/esc_html/int)
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $cur, $key, false ) . '>' . esc_html( $label ) . '</option>';
@@ -352,12 +352,12 @@ final class RMF_Search {
 		$types = "'revision','attachment','nav_menu_item'";
 		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT m.post_id, m.meta_key FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_value = %s AND p.post_type NOT IN ({$types}) AND p.post_status NOT IN ('trash','auto-draft') AND ( m.meta_key IN ('" . implode( "','", array_map( 'esc_sql', self::ID_META_KEYS ) ) . "') OR m.meta_key REGEXP %s )", (string) $id, self::ID_META_PATTERN ) ) as $r ) { // phpcs:ignore
 			$found[ (int) $r->post_id ] = true;
-			$how[ (int) $r->post_id ][] = '_thumbnail_id' === $r->meta_key ? __( 'Beitragsbild', 'royals-media-folders' ) : __( 'Feld', 'royals-media-folders' );
+			$how[ (int) $r->post_id ][] = '_thumbnail_id' === $r->meta_key ? __( 'Beitragsbild', 'wp-medien-ordner' ) : __( 'Feld', 'wp-medien-ordner' );
 		}
 		// WooCommerce-Produktgalerie: IDs als Liste „12,34,56“ in einem Feld – exakter Vergleich oben findet sie nicht.
 		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT m.post_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_product_image_gallery' AND FIND_IN_SET( %s, REPLACE( m.meta_value, ' ', '' ) ) AND p.post_type NOT IN ({$types}) AND p.post_status NOT IN ('trash','auto-draft')", (string) $id ) ) as $pid ) { // phpcs:ignore
 			$found[ (int) $pid ] = true;
-			$how[ (int) $pid ][] = __( 'Produktgalerie', 'royals-media-folders' );
+			$how[ (int) $pid ][] = __( 'Produktgalerie', 'wp-medien-ordner' );
 		}
 		$rel     = (string) get_post_meta( $id, '_wp_attached_file', true );
 		$stem    = preg_replace( '/(-scaled)?\.[a-z0-9]+$/i', '', basename( $rel ) );
@@ -367,16 +367,16 @@ final class RMF_Search {
 		}
 		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ({$types}) AND post_status NOT IN ('trash','auto-draft','inherit') AND post_content REGEXP %s ORDER BY post_date DESC LIMIT 100", $pattern ) ) as $pid ) { // phpcs:ignore
 			$found[ (int) $pid ] = true;
-			$how[ (int) $pid ][] = __( 'im Inhalt', 'royals-media-folders' );
+			$how[ (int) $pid ][] = __( 'im Inhalt', 'wp-medien-ordner' );
 		}
 		$items = array();
 		foreach ( (array) get_theme_mods() as $key => $val ) {
 			if ( is_scalar( $val ) && (string) $val === (string) $id ) {
-				$items[] = array( 'title' => __( 'Theme-Einstellung', 'royals-media-folders' ) . ' „' . $key . '“', 'type' => '', 'how' => '', 'edit' => admin_url( 'customize.php' ), 'view' => '' );
+				$items[] = array( 'title' => __( 'Theme-Einstellung', 'wp-medien-ordner' ) . ' „' . $key . '“', 'type' => '', 'how' => '', 'edit' => admin_url( 'customize.php' ), 'view' => '' );
 			}
 		}
 		if ( (int) get_option( 'site_icon' ) === $id ) {
-			$items[] = array( 'title' => __( 'Website-Icon', 'royals-media-folders' ), 'type' => '', 'how' => '', 'edit' => admin_url( 'customize.php' ), 'view' => '' );
+			$items[] = array( 'title' => __( 'Website-Icon', 'wp-medien-ordner' ), 'type' => '', 'how' => '', 'edit' => admin_url( 'customize.php' ), 'view' => '' );
 		}
 		$total = count( $found ) + count( $items );
 		foreach ( array_slice( array_keys( $found ), 0, $limit ) as $pid ) {
@@ -398,7 +398,7 @@ final class RMF_Search {
 	public static function usage_html( $id ) {
 		$u = self::usage( $id );
 		if ( ! $u['items'] ) {
-			return '<span class="rmf-usage__none">' . esc_html__( 'Keine Verwendung gefunden (Beiträge, Seiten, Beitragsbilder, Theme-Einstellungen).', 'royals-media-folders' ) . '</span>';
+			return '<span class="rmf-usage__none">' . esc_html__( 'Keine Verwendung gefunden (Beiträge, Seiten, Beitragsbilder, Theme-Einstellungen).', 'wp-medien-ordner' ) . '</span>';
 		}
 		$html = '<ul class="rmf-usage__list">';
 		foreach ( $u['items'] as $it ) {
@@ -412,7 +412,7 @@ final class RMF_Search {
 		$html .= '</ul>';
 		if ( $u['total'] > count( $u['items'] ) ) {
 			/* translators: %d: weitere Fundstellen */
-			$html .= '<span class="rmf-usage__more">' . esc_html( sprintf( __( 'und %d weitere', 'royals-media-folders' ), $u['total'] - count( $u['items'] ) ) ) . '</span>';
+			$html .= '<span class="rmf-usage__more">' . esc_html( sprintf( __( 'und %d weitere', 'wp-medien-ordner' ), $u['total'] - count( $u['items'] ) ) ) . '</span>';
 		}
 		return $html;
 	}
@@ -423,10 +423,10 @@ final class RMF_Search {
 			return $fields;
 		}
 		$html = wp_doing_ajax()
-			? '<div class="rmf-usage" data-id="' . (int) $post->ID . '"><span class="rmf-usage__loading">' . esc_html__( 'wird gesucht …', 'royals-media-folders' ) . '</span></div>'
+			? '<div class="rmf-usage" data-id="' . (int) $post->ID . '"><span class="rmf-usage__loading">' . esc_html__( 'wird gesucht …', 'wp-medien-ordner' ) . '</span></div>'
 			: '<div class="rmf-usage" data-done="1">' . self::usage_html( $post->ID ) . '</div>';
 		$fields['rmf_usage'] = array(
-			'label'         => __( 'Verwendet in', 'royals-media-folders' ),
+			'label'         => __( 'Verwendet in', 'wp-medien-ordner' ),
 			'input'         => 'html',
 			'html'          => $html,
 			'show_in_edit'  => true,

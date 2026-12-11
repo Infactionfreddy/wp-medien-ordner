@@ -28,11 +28,20 @@ Dateien auf dem Server werden **nie** verschoben, umbenannt oder gelöscht. URLs
 |---|---|
 | Datenhaltung | versteckte hierarchische Taxonomie `royals_media_folder` an `attachment` (WordPress-Standardtabellen, keine eigenen Tabellen), Reihenfolge in Term-Meta `rmf_order`, Zähler über `_update_generic_term_count`. Eine Datei liegt in höchstens einem Ordner. |
 | Einstellungen | Option `royals_media_folders` (`upload_scheme`, `delete_data`) |
-| REST | `royals-media/v1`: `GET tree`, `POST folders`, `POST/DELETE folders/<id>` (Name, Elternordner, Position), `POST assign`, `GET previews?parent=`, `POST autosort` (Trockenlauf/Stapel), `POST reset` |
-| Rechte | Ansehen + eigene Dateien einsortieren: `upload_files` (je Datei zusätzlich `edit_post`). Ordner anlegen/umbenennen/verschieben/löschen: `edit_others_posts` (Redakteur, Admin; Filter `royals_media_folders_manage_cap`). Automatisch sortieren, Einstellungen, Zurücksetzen: `manage_options`. |
-| Sicherheit | REST mit Nonce (wp-api-fetch), Rechteprüfung je Route, Schema-Validierung der Parameter, alle SQL-Abfragen vorbereitet, Ausgaben escaped. Ordner aus dem Uploader wird nur mit gültiger `media-form`-Nonce übernommen. |
+| REST | `royals-media/v1`: Ordnerbaum, CRUD, Zuordnung, Vorschauen, Autosort und Reset; zusätzlich `GET audit`, `GET folders/export`, `POST folders/import` und `POST folders/bulk-delete`. Schreibende Routen verlangen `X-WP-Nonce` für `wp_rest`. |
+| Rechte | REST-Baum/Vorschauen: `upload_files`; `usage`: zusätzlich `edit_post` auf die Datei. `assign`: `upload_files` und je Datei `edit_post` (andere Dateien werden übersprungen). Ordner anlegen/ändern/löschen: `edit_others_posts` (`royals_media_folders_manage_cap`). Autosort, Reset, Protokoll und JSON-Import/Export: `manage_options` (`royals_media_folders_settings_cap`). Schreibende REST-Aktionen benötigen außerdem einen gültigen REST-Nonce. |
+| Sicherheit | REST mit Nonce, `permission_callback` je Route, Schema-Limits (Zuordnung max. 2000, Import max. 5000, Mehrfachlöschen max. 200), geprüfte Capability und Attachment-Rechte; Ordner aus dem Uploader nur mit gültiger `media-form`-Nonce. |
 | Ansichts-Parameter | `rmf_view` = Ordner-ID, `none`, `unattached`, `y2024` (Liste: `upload.php?mode=list&rmf_view=…`, Raster: im Grid-Query) |
 | Filter | `royals_media_folders_manage_cap`, `royals_media_folders_type_label` (Name der Typ-Ordner, Standard: `post` → „News“, `page` → „Seiten“) |
+
+### Neu in 1.3.0
+
+- **Änderungsprotokoll:** letzte 100 Aktionen mit Benutzer-ID, Zeit und Aktionstyp; keine IP-Adressen oder Mailadressen. Sichtbar nur mit Einstellungsrecht; Option wird bei der Deinstallation auf allen Websites entfernt.
+- **Ordnerstruktur übertragen:** JSON-Export/Import enthält ausschließlich Namen, Hierarchie und manuelle Reihenfolge. Import ergänzt die Ordnerstruktur und ordnet keine Dateien zu. Upload-Limit: 1 MB; höchstens 5.000 Ordner.
+- **Verschieben rückgängig machen:** Die Zuordnung zuvor berechtigter Dateien kann innerhalb von 15 Sekunden über die Meldung rückgängig gemacht werden; dieselbe REST-Rechteprüfung gilt erneut.
+- **Ordner stapelweise löschen:** Auswahl im Ordnerbaum, höchstens 200 je Aktion. Inhalte und Unterordner rücken beim Löschen wie gewohnt nach oben. Die Medienlisten-Spalte „Ordner“ verlinkt auf den passenden Filter.
+- **Barrierefreiheit:** aktueller Baum-Eintrag meldet `aria-current`/`aria-selected`; Ordnerknoten melden Ebene und Aufklappzustand. Auswahl- und Aktionsziele sind auf Touch mindestens 44 px.
+- **Übersetzungen:** Textdomäne im Code `wp-medien-ordner`, POT-Vorlage unter `languages/wp-medien-ordner.pot`.
 
 WP-CLI:
 
@@ -79,6 +88,13 @@ Recht für Einstellungen, automatisches Sortieren und Zurücksetzen filterbar: `
 
 https://github.com/Infactionfreddy/wp-medien-ordner (öffentlich). Tag je Version: `wp-medien-ordner-<version>`. `.github/workflows/pruefen.yml` prüft jeden Push und Pull-Request (PHP-Syntax 7.4/8.4, WordPress-Sicherheitsregeln, PHPStan, Semgrep, Tests). Ein Tag auf `main` baut über `.github/workflows/release.yml` ein Release mit `wp-medien-ordner.zip`; Seiten mit dem Plugin „WP Update-Kanal“ bekommen es als Update angezeigt. Sicherheitslücken bitte nur über „Report a vulnerability“ melden (siehe SECURITY.md).
 Die Klasse `RMF_Folders` wird von Royals AFVD und vom WP WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` auf, falls vorhanden. Rechte über den Filter `royals_media_folders_settings_cap`.
+
+## 1.3.0 (11.12.2026)
+
+- REST-Rechte- und Nonce-Prüfungen mit PHPUnit-Testabdeckung für anonyme Nutzer, Rollen, Dateirechte und Eingabegrenzen.
+- Textdomäne vereinheitlicht und POT-Vorlage erstellt; `load_plugin_textdomain` registriert.
+- Baumstatus für Screenreader, Touch-Zielgrößen, 15-Sekunden-Rückgängig, Änderungsprotokoll, JSON-Übertragung und Mehrfachlöschen ergänzt.
+- Änderungsprotokolloption wird bei der Deinstallation auf allen Websites gelöscht; Ordnerdaten bleiben weiter von der ausdrücklichen Deinstallationsoption abhängig.
 
 ## 1.1.1 (04.12.2026) – allgemeines Plugin
 - WP-CLI heißt jetzt `wp medien-ordner` (der alte Name läuft weiter).

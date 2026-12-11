@@ -28,6 +28,8 @@ final class RMF_Admin {
 	private function __construct() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_init', array( $this, 'handle_settings' ) );
+		add_action( 'admin_post_rmf_export_folders', array( $this, 'export_folders' ) );
+		add_action( 'admin_post_rmf_import_folders', array( $this, 'import_folders' ) );
 		add_action( 'admin_init', array( $this, 'strip_taxonomy_input' ), 1 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'wp_enqueue_media', array( $this, 'enqueue_media' ) );
@@ -107,80 +109,103 @@ final class RMF_Admin {
 
 	private function strings() {
 		return array(
-			'folders'        => __( 'Ordner', 'royals-media-folders' ),
-			'all'            => __( 'Alle Medien', 'royals-media-folders' ),
-			'none'           => __( 'Ohne Ordner', 'royals-media-folders' ),
-			'noneHint'       => __( 'Dateien, die noch keinem Ordner zugeordnet sind', 'royals-media-folders' ),
-			'unattached'     => __( 'Ohne Beitrag', 'royals-media-folders' ),
-			'unattachedHint' => __( 'Nicht an einen Beitrag oder eine Seite angehängt. Kann trotzdem verwendet sein, z. B. als Logo oder in einer Galerie.', 'royals-media-folders' ),
-			'years'          => __( 'Nach Jahr', 'royals-media-folders' ),
-			'newFolder'      => __( 'Neuer Ordner', 'royals-media-folders' ),
-			'newSubfolder'   => __( 'Unterordner anlegen', 'royals-media-folders' ),
-			'rename'         => __( 'Umbenennen', 'royals-media-folders' ),
-			'delete'         => __( 'Löschen', 'royals-media-folders' ),
-			'search'         => __( 'Ordner suchen …', 'royals-media-folders' ),
-			'sortFolders'    => __( 'Ordner sortieren', 'royals-media-folders' ),
-			'sortManual'     => __( 'Eigene Reihenfolge', 'royals-media-folders' ),
-			'sortNameAsc'    => __( 'Name A–Z', 'royals-media-folders' ),
-			'sortNameDesc'   => __( 'Name Z–A', 'royals-media-folders' ),
-			'sortCount'      => __( 'Meiste Dateien', 'royals-media-folders' ),
-			'sortMedia'      => __( 'Sortierung', 'royals-media-folders' ),
-			'newest'         => __( 'Neueste zuerst', 'royals-media-folders' ),
-			'oldest'         => __( 'Älteste zuerst', 'royals-media-folders' ),
-			'titleAsc'       => __( 'Titel A–Z', 'royals-media-folders' ),
-			'titleDesc'      => __( 'Titel Z–A', 'royals-media-folders' ),
-			'modified'       => __( 'Zuletzt geändert', 'royals-media-folders' ),
-			'menuOrder'      => __( 'Reihenfolge im Beitrag', 'royals-media-folders' ),
-			'sortBytes'      => __( 'Größte Datei zuerst', 'royals-media-folders' ),
-			'sortLong'       => __( 'Größte Abmessung zuerst', 'royals-media-folders' ),
-			'sortFilename'   => __( 'Dateiname A–Z', 'royals-media-folders' ),
-			'propLabel'      => __( 'Eigenschaften', 'royals-media-folders' ),
-			'propAll'        => __( 'Alle Eigenschaften', 'royals-media-folders' ),
-			'resizeSidebar'  => __( 'Breite der Ordner-Spalte', 'royals-media-folders' ),
-			'resizeHint'     => __( 'Ziehen ändert die Breite (wird gemerkt). Doppelklick: wieder automatisch.', 'royals-media-folders' ),
-			'changeFolder'   => __( 'Ordner ändern', 'royals-media-folders' ),
-			'newFolderShort' => __( 'Neu', 'royals-media-folders' ),
-			'newFolderIn'    => __( 'Neuer Ordner in „%s“', 'royals-media-folders' ),
-			'noFoldersYet'   => __( 'Noch keine Ordner. Mit „Neu“ anlegen oder unter Medien › Ordner & Sortierung automatisch einsortieren.', 'royals-media-folders' ),
-			'filterFolder'   => __( 'Nach Ordner filtern', 'royals-media-folders' ),
-			'allFolders'     => __( 'Alle Ordner', 'royals-media-folders' ),
-			'files'          => __( 'Dateien', 'royals-media-folders' ),
-			'file'           => __( 'Datei', 'royals-media-folders' ),
-			'subfolders'     => __( 'Ordner', 'royals-media-folders' ),
-			'moveTo'         => __( 'Verschieben nach …', 'royals-media-folders' ),
-			'moveHere'       => __( 'Hierher verschieben', 'royals-media-folders' ),
-			'moved'          => __( '%d Datei(en) verschoben nach „%s“.', 'royals-media-folders' ),
-			'movedNone'      => __( '%d Datei(en) aus ihren Ordnern genommen.', 'royals-media-folders' ),
-			'skipped'        => __( '%d Datei(en) übersprungen (keine Berechtigung).', 'royals-media-folders' ),
-			'selectFirst'    => __( 'Bitte zuerst Dateien auswählen (Mehrfachauswahl oder Häkchen).', 'royals-media-folders' ),
-			'confirmDelete'  => __( "Ordner „%s“ löschen?\n\nEnthaltene Dateien und Unterordner wandern eine Ebene nach oben. Es werden keine Dateien gelöscht.", 'royals-media-folders' ),
-			'deleted'        => __( 'Ordner gelöscht.', 'royals-media-folders' ),
-			'created'        => __( 'Ordner „%s“ angelegt.', 'royals-media-folders' ),
-			'error'          => __( 'Das hat nicht geklappt: %s', 'royals-media-folders' ),
-			'emptyFolder'    => __( 'Dieser Ordner hat keine Unterordner.', 'royals-media-folders' ),
-			'hideTiles'      => __( 'Unterordner ausblenden', 'royals-media-folders' ),
-			'showTiles'      => __( 'Unterordner einblenden', 'royals-media-folders' ),
-			'pickFolder'     => __( 'Zielordner wählen', 'royals-media-folders' ),
-			'cancel'         => __( 'Abbrechen', 'royals-media-folders' ),
-			'noMatch'        => __( 'Kein Ordner gefunden.', 'royals-media-folders' ),
-			'dragHint'       => __( 'Tipp: Dateien auf einen Ordner ziehen. Mehrere Dateien: erst „Mehrfachauswahl“, dann ziehen.', 'royals-media-folders' ),
-			'toggleSidebar'  => __( 'Ordner anzeigen', 'royals-media-folders' ),
-			'settings'       => __( 'Ordner & Sortierung', 'royals-media-folders' ),
-			'expand'         => __( 'Aufklappen', 'royals-media-folders' ),
-			'collapse'       => __( 'Zuklappen', 'royals-media-folders' ),
-			'planTitle'      => __( 'Vorschau', 'royals-media-folders' ),
-			'planFiles'      => __( '%1$d Dateien ohne Ordner werden in %2$d Ordner einsortiert, davon %3$d neu.', 'royals-media-folders' ),
-			'planNothing'    => __( 'Alle Dateien liegen bereits in Ordnern. Es gibt nichts zu tun.', 'royals-media-folders' ),
-			'running'        => __( 'Sortiere … %1$d von %2$d', 'royals-media-folders' ),
-			'done'           => __( 'Fertig: %d Dateien einsortiert.', 'royals-media-folders' ),
-			'doneErrors'     => __( '%d Dateien konnten nicht einsortiert werden.', 'royals-media-folders' ),
-			'confirmRun'     => __( 'Jetzt %d Dateien automatisch einsortieren? Bereits sortierte Dateien bleiben unverändert.', 'royals-media-folders' ),
-			'confirmReset'   => __( 'Wirklich ALLE Ordner entfernen? Die Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Zum Bestätigen RESET eintippen:', 'royals-media-folders' ),
-			'resetDone'      => __( '%d Ordner entfernt.', 'royals-media-folders' ),
-			'countHint'      => __( '%1$d direkt in diesem Ordner, %2$d mit Unterordnern', 'royals-media-folders' ),
-			'showAll'        => __( 'Alle %d Ordner anzeigen', 'royals-media-folders' ),
-			'planGroups'     => __( 'Oberste Ebene:', 'royals-media-folders' ),
-			'planTop'        => __( 'Größte Zielordner', 'royals-media-folders' ),
+			'folders'        => __( 'Ordner', 'wp-medien-ordner' ),
+			'all'            => __( 'Alle Medien', 'wp-medien-ordner' ),
+			'none'           => __( 'Ohne Ordner', 'wp-medien-ordner' ),
+			'noneHint'       => __( 'Dateien, die noch keinem Ordner zugeordnet sind', 'wp-medien-ordner' ),
+			'unattached'     => __( 'Ohne Beitrag', 'wp-medien-ordner' ),
+			'unattachedHint' => __( 'Nicht an einen Beitrag oder eine Seite angehängt. Kann trotzdem verwendet sein, z. B. als Logo oder in einer Galerie.', 'wp-medien-ordner' ),
+			'years'          => __( 'Nach Jahr', 'wp-medien-ordner' ),
+			'newFolder'      => __( 'Neuer Ordner', 'wp-medien-ordner' ),
+			'newSubfolder'   => __( 'Unterordner anlegen', 'wp-medien-ordner' ),
+			'rename'         => __( 'Umbenennen', 'wp-medien-ordner' ),
+			'delete'         => __( 'Löschen', 'wp-medien-ordner' ),
+			'search'         => __( 'Ordner suchen …', 'wp-medien-ordner' ),
+			'sortFolders'    => __( 'Ordner sortieren', 'wp-medien-ordner' ),
+			'sortManual'     => __( 'Eigene Reihenfolge', 'wp-medien-ordner' ),
+			'sortNameAsc'    => __( 'Name A–Z', 'wp-medien-ordner' ),
+			'sortNameDesc'   => __( 'Name Z–A', 'wp-medien-ordner' ),
+			'sortCount'      => __( 'Meiste Dateien', 'wp-medien-ordner' ),
+			'sortMedia'      => __( 'Sortierung', 'wp-medien-ordner' ),
+			'newest'         => __( 'Neueste zuerst', 'wp-medien-ordner' ),
+			'oldest'         => __( 'Älteste zuerst', 'wp-medien-ordner' ),
+			'titleAsc'       => __( 'Titel A–Z', 'wp-medien-ordner' ),
+			'titleDesc'      => __( 'Titel Z–A', 'wp-medien-ordner' ),
+			'modified'       => __( 'Zuletzt geändert', 'wp-medien-ordner' ),
+			'menuOrder'      => __( 'Reihenfolge im Beitrag', 'wp-medien-ordner' ),
+			'sortBytes'      => __( 'Größte Datei zuerst', 'wp-medien-ordner' ),
+			'sortLong'       => __( 'Größte Abmessung zuerst', 'wp-medien-ordner' ),
+			'sortFilename'   => __( 'Dateiname A–Z', 'wp-medien-ordner' ),
+			'propLabel'      => __( 'Eigenschaften', 'wp-medien-ordner' ),
+			'propAll'        => __( 'Alle Eigenschaften', 'wp-medien-ordner' ),
+			'resizeSidebar'  => __( 'Breite der Ordner-Spalte', 'wp-medien-ordner' ),
+			'resizeHint'     => __( 'Ziehen ändert die Breite (wird gemerkt). Doppelklick: wieder automatisch.', 'wp-medien-ordner' ),
+			'changeFolder'   => __( 'Ordner ändern', 'wp-medien-ordner' ),
+			'newFolderShort' => __( 'Neu', 'wp-medien-ordner' ),
+			/* translators: %s: parent folder name. */
+			'newFolderIn'    => __( 'Neuer Ordner in „%s“', 'wp-medien-ordner' ),
+			'noFoldersYet'   => __( 'Noch keine Ordner. Mit „Neu“ anlegen oder unter Medien › Ordner & Sortierung automatisch einsortieren.', 'wp-medien-ordner' ),
+			'filterFolder'   => __( 'Nach Ordner filtern', 'wp-medien-ordner' ),
+			'allFolders'     => __( 'Alle Ordner', 'wp-medien-ordner' ),
+			'files'          => __( 'Dateien', 'wp-medien-ordner' ),
+			'file'           => __( 'Datei', 'wp-medien-ordner' ),
+			'subfolders'     => __( 'Ordner', 'wp-medien-ordner' ),
+			'moveTo'         => __( 'Verschieben nach …', 'wp-medien-ordner' ),
+			'moveHere'       => __( 'Hierher verschieben', 'wp-medien-ordner' ),
+			/* translators: %1$d: number of files, %2$s: destination folder name. */
+			'moved'          => __( '%1$d Datei(en) verschoben nach „%2$s“.', 'wp-medien-ordner' ),
+			/* translators: %d: number of files. */
+			'movedNone'      => __( '%d Datei(en) aus ihren Ordnern genommen.', 'wp-medien-ordner' ),
+			'undo'           => __( 'Rückgängig', 'wp-medien-ordner' ),
+			'undoExpired'    => __( 'Die Rückgängig-Frist ist abgelaufen.', 'wp-medien-ordner' ),
+			'undoDone'       => __( 'Verschieben rückgängig gemacht.', 'wp-medien-ordner' ),
+			'undoPartial'    => __( 'Teilweise rückgängig gemacht. Einige Dateien konnten nicht zurückgesetzt werden.', 'wp-medien-ordner' ),
+			'bulkDelete'     => __( 'Auswahl löschen', 'wp-medien-ordner' ),
+			/* translators: %d: number of selected folders. */
+			'bulkConfirm'    => __( '%d Ordner löschen? Dateien und Unterordner rücken eine Ebene nach oben.', 'wp-medien-ordner' ),
+			'bulkLimit'      => __( 'Bitte höchstens 200 Ordner gleichzeitig auswählen.', 'wp-medien-ordner' ),
+			/* translators: %d: number of files. */
+			'skipped'        => __( '%d Datei(en) übersprungen (keine Berechtigung).', 'wp-medien-ordner' ),
+			'selectFirst'    => __( 'Bitte zuerst Dateien auswählen (Mehrfachauswahl oder Häkchen).', 'wp-medien-ordner' ),
+			/* translators: %s: folder name. */
+			'confirmDelete'  => __( "Ordner „%s“ löschen?\n\nEnthaltene Dateien und Unterordner wandern eine Ebene nach oben. Es werden keine Dateien gelöscht.", 'wp-medien-ordner' ),
+			'deleted'        => __( 'Ordner gelöscht.', 'wp-medien-ordner' ),
+			/* translators: %s: folder name. */
+			'created'        => __( 'Ordner „%s“ angelegt.', 'wp-medien-ordner' ),
+			/* translators: %s: error message. */
+			'error'          => __( 'Das hat nicht geklappt: %s', 'wp-medien-ordner' ),
+			'emptyFolder'    => __( 'Dieser Ordner hat keine Unterordner.', 'wp-medien-ordner' ),
+			'hideTiles'      => __( 'Unterordner ausblenden', 'wp-medien-ordner' ),
+			'showTiles'      => __( 'Unterordner einblenden', 'wp-medien-ordner' ),
+			'pickFolder'     => __( 'Zielordner wählen', 'wp-medien-ordner' ),
+			'cancel'         => __( 'Abbrechen', 'wp-medien-ordner' ),
+			'noMatch'        => __( 'Kein Ordner gefunden.', 'wp-medien-ordner' ),
+			'dragHint'       => __( 'Tipp: Dateien auf einen Ordner ziehen. Mehrere Dateien: erst „Mehrfachauswahl“, dann ziehen.', 'wp-medien-ordner' ),
+			'toggleSidebar'  => __( 'Ordner anzeigen', 'wp-medien-ordner' ),
+			'settings'       => __( 'Ordner & Sortierung', 'wp-medien-ordner' ),
+			'expand'         => __( 'Aufklappen', 'wp-medien-ordner' ),
+			'collapse'       => __( 'Zuklappen', 'wp-medien-ordner' ),
+			'planTitle'      => __( 'Vorschau', 'wp-medien-ordner' ),
+			/* translators: %1$d: number of files, %2$d: number of folders, %3$d: number of new folders. */
+			'planFiles'      => __( '%1$d Dateien ohne Ordner werden in %2$d Ordner einsortiert, davon %3$d neu.', 'wp-medien-ordner' ),
+			'planNothing'    => __( 'Alle Dateien liegen bereits in Ordnern. Es gibt nichts zu tun.', 'wp-medien-ordner' ),
+			/* translators: %1$d: current file count, %2$d: total file count. */
+			'running'        => __( 'Sortiere … %1$d von %2$d', 'wp-medien-ordner' ),
+			/* translators: %d: number of files sorted. */
+			'done'           => __( 'Fertig: %d Dateien einsortiert.', 'wp-medien-ordner' ),
+			/* translators: %d: number of files that could not be sorted. */
+			'doneErrors'     => __( '%d Dateien konnten nicht einsortiert werden.', 'wp-medien-ordner' ),
+			/* translators: %d: number of files to sort. */
+			'confirmRun'     => __( 'Jetzt %d Dateien automatisch einsortieren? Bereits sortierte Dateien bleiben unverändert.', 'wp-medien-ordner' ),
+			'confirmReset'   => __( 'Wirklich ALLE Ordner entfernen? Die Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Zum Bestätigen RESET eintippen:', 'wp-medien-ordner' ),
+			/* translators: %d: number of folders removed. */
+			'resetDone'      => __( '%d Ordner entfernt.', 'wp-medien-ordner' ),
+			/* translators: %1$d: direct files, %2$d: files including descendants. */
+			'countHint'      => __( '%1$d direkt in diesem Ordner, %2$d mit Unterordnern', 'wp-medien-ordner' ),
+			/* translators: %d: total number of folders. */
+			'showAll'        => __( 'Alle %d Ordner anzeigen', 'wp-medien-ordner' ),
+			'planGroups'     => __( 'Oberste Ebene:', 'wp-medien-ordner' ),
+			'planTop'        => __( 'Größte Zielordner', 'wp-medien-ordner' ),
 		);
 	}
 
@@ -235,11 +260,11 @@ final class RMF_Admin {
 		foreach ( $cols as $key => $label ) {
 			$out[ $key ] = $label;
 			if ( 'author' === $key ) {
-				$out['rmf_folder'] = __( 'Ordner', 'royals-media-folders' );
+				$out['rmf_folder'] = __( 'Ordner', 'wp-medien-ordner' );
 			}
 		}
 		if ( ! isset( $out['rmf_folder'] ) ) {
-			$out['rmf_folder'] = __( 'Ordner', 'royals-media-folders' );
+			$out['rmf_folder'] = __( 'Ordner', 'wp-medien-ordner' );
 		}
 		return $out;
 	}
@@ -257,7 +282,7 @@ final class RMF_Admin {
 				esc_html( RMF_Folders::path( $fid ) )
 			);
 		} else {
-			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'Ohne Ordner', 'royals-media-folders' ) . '</span>';
+			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'Ohne Ordner', 'wp-medien-ordner' ) . '</span>';
 		}
 		echo '</span>';
 	}
@@ -306,7 +331,7 @@ final class RMF_Admin {
 		$current = RMF_Folders::folder_of( $post->ID );
 		$name    = 'attachments[' . (int) $post->ID . '][rmf_folder]';
 		$html    = '<select class="rmf-field" name="' . esc_attr( $name ) . '" id="' . esc_attr( 'attachments-' . (int) $post->ID . '-rmf_folder' ) . '" data-current="' . (int) $current . '">';
-		$html   .= '<option value="0">' . esc_html__( '— Ohne Ordner —', 'royals-media-folders' ) . '</option>';
+		$html   .= '<option value="0">' . esc_html__( '— Ohne Ordner —', 'wp-medien-ordner' ) . '</option>';
 		if ( wp_doing_ajax() ) {
 			// Mediathek/Medien-Dialog: je Datei nur der aktuelle Ordner, die Liste fuellt admin.js beim Oeffnen
 			// (sonst traegt jede Datei der Abfrage alle Ordner mit, bei 80 Dateien x 500 Ordnern Megabytes).
@@ -321,7 +346,7 @@ final class RMF_Admin {
 		$html .= '</select>';
 
 		$fields['rmf_folder'] = array(
-			'label'         => __( 'Ordner', 'royals-media-folders' ),
+			'label'         => __( 'Ordner', 'wp-medien-ordner' ),
 			'input'         => 'html',
 			'html'          => $html,
 			'show_in_edit'  => true,
@@ -346,15 +371,15 @@ final class RMF_Admin {
 
 	public function action_links( $links ) {
 		if ( RMF_Folders::can_settings() ) {
-			array_unshift( $links, '<a href="' . esc_url( admin_url( 'upload.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Einstellungen', 'royals-media-folders' ) . '</a>' );
+			array_unshift( $links, '<a href="' . esc_url( admin_url( 'upload.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Einstellungen', 'wp-medien-ordner' ) . '</a>' );
 		}
 		return $links;
 	}
 
 	public function menu() {
 		add_media_page(
-			__( 'Ordner & Sortierung', 'royals-media-folders' ),
-			__( 'Ordner & Sortierung', 'royals-media-folders' ),
+			__( 'Ordner & Sortierung', 'wp-medien-ordner' ),
+			__( 'Ordner & Sortierung', 'wp-medien-ordner' ),
 			RMF_Folders::settings_cap(),
 			self::PAGE,
 			array( $this, 'render' )
@@ -385,6 +410,45 @@ final class RMF_Admin {
 		exit;
 	}
 
+	public function export_folders() {
+		if ( ! RMF_Folders::can_settings() ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'wp-medien-ordner' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'rmf_export_folders' );
+		$data = RMF_Rest::export_folders();
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="medien-ordner.json"' );
+		echo wp_json_encode( $data->get_data(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	public function import_folders() {
+		if ( ! RMF_Folders::can_settings() ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'wp-medien-ordner' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'rmf_import_folders' );
+		if ( empty( $_FILES['rmf_import_file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['rmf_import_file']['tmp_name'] ) || (int) $_FILES['rmf_import_file']['size'] > 1048576 ) {
+			wp_die( esc_html__( 'Bitte eine JSON-Datei bis 1 MB auswählen.', 'wp-medien-ordner' ), '', array( 'response' => 400 ) );
+		}
+		$raw = file_get_contents( $_FILES['rmf_import_file']['tmp_name'] );
+		if ( false === $raw ) {
+			wp_die( esc_html__( 'Die JSON-Datei konnte nicht gelesen werden.', 'wp-medien-ordner' ), '', array( 'response' => 400 ) );
+		}
+		$doc = json_decode( $raw, true );
+		if ( ! is_array( $doc ) || 1 !== (int) ( $doc['version'] ?? 0 ) || ! isset( $doc['folders'] ) || ! is_array( $doc['folders'] ) || count( $doc ) !== 2 ) {
+			wp_die( esc_html__( 'Die JSON-Datei ist ungültig oder zu groß.', 'wp-medien-ordner' ), '', array( 'response' => 400 ) );
+		}
+		$request = new WP_REST_Request( 'POST', '/royals-media/v1/folders/import' );
+		$request->set_param( 'folders', $doc['folders'] );
+		$result = RMF_Rest::import_folders( $request );
+		if ( is_wp_error( $result ) ) {
+			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400 ) );
+		}
+		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGE, 'imported' => 1 ), admin_url( 'upload.php' ) ) );
+		exit;
+	}
+
 	public function render() {
 		if ( ! RMF_Folders::can_settings() ) {
 			return;
@@ -395,35 +459,35 @@ final class RMF_Admin {
 		$schemes = RMF_Autosort::schemes();
 		?>
 		<div class="wrap rmf-settings wp-plg">
-			<h1><?php esc_html_e( 'Ordner & Sortierung', 'royals-media-folders' ); ?></h1>
+			<h1><?php esc_html_e( 'Ordner & Sortierung', 'wp-medien-ordner' ); ?></h1>
 			<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Einstellungen gespeichert.', 'royals-media-folders' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Einstellungen gespeichert.', 'wp-medien-ordner' ); ?></p></div>
 			<?php endif; ?>
 
 			<div class="rmf-stats">
 				<a class="rmf-stat" href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>">
 					<strong data-rmf-stat="all"><?php echo esc_html( number_format_i18n( $c['all'] ) ); ?></strong>
-					<span><?php esc_html_e( 'Dateien gesamt', 'royals-media-folders' ); ?></span>
+					<span><?php esc_html_e( 'Dateien gesamt', 'wp-medien-ordner' ); ?></span>
 				</a>
 				<a class="rmf-stat rmf-stat--warn" href="<?php echo esc_url( admin_url( 'upload.php?rmf_view=none' ) ); ?>">
 					<strong data-rmf-stat="none"><?php echo esc_html( number_format_i18n( $c['none'] ) ); ?></strong>
-					<span><?php esc_html_e( 'ohne Ordner', 'royals-media-folders' ); ?></span>
+					<span><?php esc_html_e( 'ohne Ordner', 'wp-medien-ordner' ); ?></span>
 				</a>
 				<div class="rmf-stat">
 					<strong data-rmf-stat="folders"><?php echo esc_html( number_format_i18n( $folders ) ); ?></strong>
-					<span><?php esc_html_e( 'Ordner', 'royals-media-folders' ); ?></span>
+					<span><?php esc_html_e( 'Ordner', 'wp-medien-ordner' ); ?></span>
 				</div>
 				<a class="rmf-stat" href="<?php echo esc_url( admin_url( 'upload.php?rmf_view=unattached' ) ); ?>">
 					<strong><?php echo esc_html( number_format_i18n( $c['unattached'] ) ); ?></strong>
-					<span><?php esc_html_e( 'ohne Beitrag', 'royals-media-folders' ); ?></span>
+					<span><?php esc_html_e( 'ohne Beitrag', 'wp-medien-ordner' ); ?></span>
 				</a>
 			</div>
 
 			<div class="rmf-card">
-				<h2><?php esc_html_e( 'Automatisch einsortieren', 'royals-media-folders' ); ?></h2>
-				<p><?php esc_html_e( 'Legt passende Ordner an und ordnet alle Dateien ohne Ordner zu. Bereits einsortierte Dateien bleiben unverändert. Es werden keine Dateien auf dem Server verschoben, URLs bleiben gleich.', 'royals-media-folders' ); ?></p>
+				<h2><?php esc_html_e( 'Automatisch einsortieren', 'wp-medien-ordner' ); ?></h2>
+				<p><?php esc_html_e( 'Legt passende Ordner an und ordnet alle Dateien ohne Ordner zu. Bereits einsortierte Dateien bleiben unverändert. Es werden keine Dateien auf dem Server verschoben, URLs bleiben gleich.', 'wp-medien-ordner' ); ?></p>
 				<fieldset class="rmf-schemes">
-					<legend class="screen-reader-text"><?php esc_html_e( 'Schema', 'royals-media-folders' ); ?></legend>
+					<legend class="screen-reader-text"><?php esc_html_e( 'Schema', 'wp-medien-ordner' ); ?></legend>
 					<?php $first = true; ?>
 					<?php foreach ( $schemes as $key => $scheme ) : ?>
 						<label class="rmf-scheme">
@@ -437,50 +501,87 @@ final class RMF_Admin {
 					<?php endforeach; ?>
 				</fieldset>
 				<p class="rmf-actions">
-					<button type="button" class="button" id="rmf-plan"><?php esc_html_e( 'Vorschau berechnen', 'royals-media-folders' ); ?></button>
-					<button type="button" class="button button-primary" id="rmf-run" disabled><?php esc_html_e( 'Jetzt einsortieren', 'royals-media-folders' ); ?></button>
+					<button type="button" class="button" id="rmf-plan"><?php esc_html_e( 'Vorschau berechnen', 'wp-medien-ordner' ); ?></button>
+					<button type="button" class="button button-primary" id="rmf-run" disabled><?php esc_html_e( 'Jetzt einsortieren', 'wp-medien-ordner' ); ?></button>
 				</p>
 				<div id="rmf-progress" class="rmf-progress" hidden><div class="rmf-progress__bar"></div></div>
 				<div id="rmf-result" class="rmf-result" aria-live="polite"></div>
 			</div>
 
+			<div class="rmf-card">
+				<h2><?php esc_html_e( 'Ordnerstruktur sichern', 'wp-medien-ordner' ); ?></h2>
+				<p><?php esc_html_e( 'Export enthält nur Ordnernamen, Hierarchie und Reihenfolge. Der Import ergänzt Ordner; er ändert keine Dateizuordnungen.', 'wp-medien-ordner' ); ?></p>
+				<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=rmf_export_folders' ), 'rmf_export_folders' ) ); ?>"><?php esc_html_e( 'JSON exportieren', 'wp-medien-ordner' ); ?></a></p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+					<input type="hidden" name="action" value="rmf_import_folders" /><?php wp_nonce_field( 'rmf_import_folders' ); ?>
+					<label for="rmf-import-file"><?php esc_html_e( 'JSON-Datei (max. 1 MB)', 'wp-medien-ordner' ); ?></label>
+					<input id="rmf-import-file" type="file" name="rmf_import_file" accept="application/json,.json" required />
+					<?php submit_button( __( 'Ordner importieren', 'wp-medien-ordner' ), 'secondary', 'submit', false ); ?>
+				</form>
+			</div>
+			<div class="rmf-card">
+				<h2><?php esc_html_e( 'Letzte Änderungen', 'wp-medien-ordner' ); ?></h2>
+				<ul>
+					<?php foreach ( RMF_Audit::all() as $event ) : ?>
+						<li>
+							<?php echo esc_html( wp_date( 'Y-m-d H:i:s', (int) $event['time'] ) ); ?> ·
+							<?php echo esc_html( RMF_Audit::label( $event['event'] ) ); ?> ·
+							<?php
+							$count = isset( $event['count'] ) ? (int) $event['count'] : 1;
+							if ( isset( $event['name'] ) ) {
+								printf( ' · %s', esc_html( $event['name'] ) );
+							}
+							if ( isset( $event['folder'] ) ) {
+								printf( ' · ID %d', (int) $event['folder'] );
+							}
+							if ( isset( $event['created'], $event['reused'] ) ) {
+								printf( ' · %s', esc_html( sprintf( __( 'angelegt %1$d, wiederverwendet %2$d', 'wp-medien-ordner' ), (int) $event['created'], (int) $event['reused'] ) ) );
+							}
+							/* translators: %1$d: User ID, %2$d: number of affected objects. */
+							printf( esc_html__( 'Benutzer-ID %1$d, Anzahl %2$d', 'wp-medien-ordner' ), (int) $event['user'], $count );
+							?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+
 			<form method="post" class="rmf-card">
 				<?php wp_nonce_field( self::NONCE ); ?>
-				<h2><?php esc_html_e( 'Neue Uploads', 'royals-media-folders' ); ?></h2>
-				<p><?php esc_html_e( 'Dateien, die in einem geöffneten Ordner hochgeladen werden, landen immer in diesem Ordner. Für alle anderen Uploads (z. B. direkt im Beitrag) gilt:', 'royals-media-folders' ); ?></p>
+				<h2><?php esc_html_e( 'Neue Uploads', 'wp-medien-ordner' ); ?></h2>
+				<p><?php esc_html_e( 'Dateien, die in einem geöffneten Ordner hochgeladen werden, landen immer in diesem Ordner. Für alle anderen Uploads (z. B. direkt im Beitrag) gilt:', 'wp-medien-ordner' ); ?></p>
 				<p>
-					<label for="rmf-upload-scheme" class="screen-reader-text"><?php esc_html_e( 'Regel für neue Uploads', 'royals-media-folders' ); ?></label>
+					<label for="rmf-upload-scheme" class="screen-reader-text"><?php esc_html_e( 'Regel für neue Uploads', 'wp-medien-ordner' ); ?></label>
 					<select name="upload_scheme" id="rmf-upload-scheme">
-						<option value="" <?php selected( $s['upload_scheme'], '' ); ?>><?php esc_html_e( 'Nicht automatisch einsortieren (bleiben „Ohne Ordner“)', 'royals-media-folders' ); ?></option>
+						<option value="" <?php selected( $s['upload_scheme'], '' ); ?>><?php esc_html_e( 'Nicht automatisch einsortieren (bleiben „Ohne Ordner“)', 'wp-medien-ordner' ); ?></option>
 						<?php foreach ( $schemes as $key => $scheme ) : ?>
 							<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $s['upload_scheme'], $key ); ?>>
 								<?php
 								/* translators: %s: Schema-Name */
-								echo esc_html( sprintf( __( 'Automatisch: %s', 'royals-media-folders' ), $scheme['label'] ) );
+								echo esc_html( sprintf( __( 'Automatisch: %s', 'wp-medien-ordner' ), $scheme['label'] ) );
 								?>
 							</option>
 						<?php endforeach; ?>
 					</select>
 				</p>
-				<h2><?php esc_html_e( 'Deinstallation', 'royals-media-folders' ); ?></h2>
+				<h2><?php esc_html_e( 'Deinstallation', 'wp-medien-ordner' ); ?></h2>
 				<p>
 					<label>
 						<input type="checkbox" name="delete_data" value="1" <?php checked( $s['delete_data'], 1 ); ?> <?php disabled( ! current_user_can( 'manage_options' ) ); ?> />
-						<?php esc_html_e( 'Beim Löschen des Plugins alle Ordner entfernen (Dateien bleiben immer erhalten).', 'royals-media-folders' ); ?>
-						<?php if ( ! current_user_can( 'manage_options' ) ) : ?><span class="description"><?php esc_html_e( '(nur Administratoren)', 'royals-media-folders' ); ?></span><?php endif; ?>
+						<?php esc_html_e( 'Beim Löschen des Plugins alle Ordner entfernen (Dateien bleiben immer erhalten).', 'wp-medien-ordner' ); ?>
+						<?php if ( ! current_user_can( 'manage_options' ) ) : ?><span class="description"><?php esc_html_e( '(nur Administratoren)', 'wp-medien-ordner' ); ?></span><?php endif; ?>
 					</label>
 				</p>
-				<p><button type="submit" name="rmf_save" value="1" class="button button-primary"><?php esc_html_e( 'Speichern', 'royals-media-folders' ); ?></button></p>
+				<p><button type="submit" name="rmf_save" value="1" class="button button-primary"><?php esc_html_e( 'Speichern', 'wp-medien-ordner' ); ?></button></p>
 			</form>
 
 			<div class="rmf-card rmf-card--danger">
-				<h2><?php esc_html_e( 'Neu anfangen', 'royals-media-folders' ); ?></h2>
-				<p><?php esc_html_e( 'Entfernt alle Ordner. Alle Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Praktisch, um mit einem anderen Schema neu zu sortieren.', 'royals-media-folders' ); ?></p>
-				<p><button type="button" class="button button-link-delete" id="rmf-reset"><?php esc_html_e( 'Alle Ordner entfernen …', 'royals-media-folders' ); ?></button></p>
+				<h2><?php esc_html_e( 'Neu anfangen', 'wp-medien-ordner' ); ?></h2>
+				<p><?php esc_html_e( 'Entfernt alle Ordner. Alle Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Praktisch, um mit einem anderen Schema neu zu sortieren.', 'wp-medien-ordner' ); ?></p>
+				<p><button type="button" class="button button-link-delete" id="rmf-reset"><?php esc_html_e( 'Alle Ordner entfernen …', 'wp-medien-ordner' ); ?></button></p>
 			</div>
 
 			<p class="description">
-				<?php esc_html_e( 'WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post|kind|shop [--dry-run] · wp medien-ordner reset --yes', 'royals-media-folders' ); ?>
+				<?php esc_html_e( 'WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post|kind|shop [--dry-run] · wp medien-ordner reset --yes', 'wp-medien-ordner' ); ?>
 			</p>
 			<?php $this->fuss(); ?>
 		</div>

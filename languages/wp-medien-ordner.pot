@@ -1,0 +1,823 @@
+# Copyright (C) 2026 infactionfreddy
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Medien-Ordner 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wt-mo\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T00:37:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-medien-ordner\n"
+
+#. Plugin Name of the plugin
+#: wp-medien-ordner.php
+msgid "WP Medien-Ordner"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-medien-ordner.php
+msgid "https://github.com/Infactionfreddy/wp-medien-ordner"
+msgstr ""
+
+#. Description of the plugin
+#: wp-medien-ordner.php
+msgid "Ordner, Sortierung und erweiterte Suche für die Mediathek, ohne Dateien zu verschieben (Medien → Ordner & Sortierung)."
+msgstr ""
+
+#. Author of the plugin
+#: wp-medien-ordner.php
+msgid "infactionfreddy"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-medien-ordner.php
+msgid "https://github.com/Infactionfreddy"
+msgstr ""
+
+#: includes/class-rmf-admin.php:112
+#: includes/class-rmf-admin.php:152
+#: includes/class-rmf-admin.php:262
+#: includes/class-rmf-admin.php:266
+#: includes/class-rmf-admin.php:348
+#: includes/class-rmf-admin.php:477
+msgid "Ordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:113
+msgid "Alle Medien"
+msgstr ""
+
+#: includes/class-rmf-admin.php:114
+#: includes/class-rmf-admin.php:284
+msgid "Ohne Ordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:115
+msgid "Dateien, die noch keinem Ordner zugeordnet sind"
+msgstr ""
+
+#: includes/class-rmf-admin.php:116
+#: includes/class-rmf-autosort.php:190
+#: includes/class-rmf-autosort.php:355
+msgid "Ohne Beitrag"
+msgstr ""
+
+#: includes/class-rmf-admin.php:117
+msgid "Nicht an einen Beitrag oder eine Seite angehängt. Kann trotzdem verwendet sein, z. B. als Logo oder in einer Galerie."
+msgstr ""
+
+#: includes/class-rmf-admin.php:118
+msgid "Nach Jahr"
+msgstr ""
+
+#: includes/class-rmf-admin.php:119
+msgid "Neuer Ordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:120
+msgid "Unterordner anlegen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:121
+msgid "Umbenennen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:122
+msgid "Löschen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:123
+msgid "Ordner suchen …"
+msgstr ""
+
+#: includes/class-rmf-admin.php:124
+msgid "Ordner sortieren"
+msgstr ""
+
+#: includes/class-rmf-admin.php:125
+msgid "Eigene Reihenfolge"
+msgstr ""
+
+#: includes/class-rmf-admin.php:126
+msgid "Name A–Z"
+msgstr ""
+
+#: includes/class-rmf-admin.php:127
+msgid "Name Z–A"
+msgstr ""
+
+#: includes/class-rmf-admin.php:128
+msgid "Meiste Dateien"
+msgstr ""
+
+#: includes/class-rmf-admin.php:129
+msgid "Sortierung"
+msgstr ""
+
+#: includes/class-rmf-admin.php:130
+msgid "Neueste zuerst"
+msgstr ""
+
+#: includes/class-rmf-admin.php:131
+msgid "Älteste zuerst"
+msgstr ""
+
+#: includes/class-rmf-admin.php:132
+msgid "Titel A–Z"
+msgstr ""
+
+#: includes/class-rmf-admin.php:133
+msgid "Titel Z–A"
+msgstr ""
+
+#: includes/class-rmf-admin.php:134
+msgid "Zuletzt geändert"
+msgstr ""
+
+#: includes/class-rmf-admin.php:135
+msgid "Reihenfolge im Beitrag"
+msgstr ""
+
+#: includes/class-rmf-admin.php:136
+msgid "Größte Datei zuerst"
+msgstr ""
+
+#: includes/class-rmf-admin.php:137
+msgid "Größte Abmessung zuerst"
+msgstr ""
+
+#: includes/class-rmf-admin.php:138
+msgid "Dateiname A–Z"
+msgstr ""
+
+#: includes/class-rmf-admin.php:139
+msgid "Eigenschaften"
+msgstr ""
+
+#: includes/class-rmf-admin.php:140
+#: includes/class-rmf-search.php:332
+msgid "Alle Eigenschaften"
+msgstr ""
+
+#: includes/class-rmf-admin.php:141
+msgid "Breite der Ordner-Spalte"
+msgstr ""
+
+#: includes/class-rmf-admin.php:142
+msgid "Ziehen ändert die Breite (wird gemerkt). Doppelklick: wieder automatisch."
+msgstr ""
+
+#: includes/class-rmf-admin.php:143
+msgid "Ordner ändern"
+msgstr ""
+
+#: includes/class-rmf-admin.php:144
+msgid "Neu"
+msgstr ""
+
+#. translators: %s: parent folder name.
+#: includes/class-rmf-admin.php:146
+#, php-format
+msgid "Neuer Ordner in „%s“"
+msgstr ""
+
+#: includes/class-rmf-admin.php:147
+msgid "Noch keine Ordner. Mit „Neu“ anlegen oder unter Medien › Ordner & Sortierung automatisch einsortieren."
+msgstr ""
+
+#: includes/class-rmf-admin.php:148
+msgid "Nach Ordner filtern"
+msgstr ""
+
+#: includes/class-rmf-admin.php:149
+msgid "Alle Ordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:150
+msgid "Dateien"
+msgstr ""
+
+#: includes/class-rmf-admin.php:151
+msgid "Datei"
+msgstr ""
+
+#: includes/class-rmf-admin.php:153
+msgid "Verschieben nach …"
+msgstr ""
+
+#: includes/class-rmf-admin.php:154
+msgid "Hierher verschieben"
+msgstr ""
+
+#. translators: %1$d: number of files, %2$s: destination folder name.
+#: includes/class-rmf-admin.php:156
+#, php-format
+msgid "%1$d Datei(en) verschoben nach „%2$s“."
+msgstr ""
+
+#. translators: %d: number of files.
+#: includes/class-rmf-admin.php:158
+#, php-format
+msgid "%d Datei(en) aus ihren Ordnern genommen."
+msgstr ""
+
+#: includes/class-rmf-admin.php:159
+msgid "Rückgängig"
+msgstr ""
+
+#: includes/class-rmf-admin.php:160
+msgid "Die Rückgängig-Frist ist abgelaufen."
+msgstr ""
+
+#: includes/class-rmf-admin.php:161
+msgid "Verschieben rückgängig gemacht."
+msgstr ""
+
+#: includes/class-rmf-admin.php:162
+msgid "Auswahl löschen"
+msgstr ""
+
+#. translators: %d: number of selected folders.
+#: includes/class-rmf-admin.php:164
+#, php-format
+msgid "%d Ordner löschen? Dateien und Unterordner rücken eine Ebene nach oben."
+msgstr ""
+
+#: includes/class-rmf-admin.php:165
+msgid "Bitte höchstens 200 Ordner gleichzeitig auswählen."
+msgstr ""
+
+#. translators: %d: number of files.
+#: includes/class-rmf-admin.php:167
+#, php-format
+msgid "%d Datei(en) übersprungen (keine Berechtigung)."
+msgstr ""
+
+#: includes/class-rmf-admin.php:168
+msgid "Bitte zuerst Dateien auswählen (Mehrfachauswahl oder Häkchen)."
+msgstr ""
+
+#. translators: %s: folder name.
+#: includes/class-rmf-admin.php:170
+#, php-format
+msgid ""
+"Ordner „%s“ löschen?\n"
+"\n"
+"Enthaltene Dateien und Unterordner wandern eine Ebene nach oben. Es werden keine Dateien gelöscht."
+msgstr ""
+
+#: includes/class-rmf-admin.php:171
+msgid "Ordner gelöscht."
+msgstr ""
+
+#. translators: %s: folder name.
+#: includes/class-rmf-admin.php:173
+#, php-format
+msgid "Ordner „%s“ angelegt."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-rmf-admin.php:175
+#, php-format
+msgid "Das hat nicht geklappt: %s"
+msgstr ""
+
+#: includes/class-rmf-admin.php:176
+msgid "Dieser Ordner hat keine Unterordner."
+msgstr ""
+
+#: includes/class-rmf-admin.php:177
+msgid "Unterordner ausblenden"
+msgstr ""
+
+#: includes/class-rmf-admin.php:178
+msgid "Unterordner einblenden"
+msgstr ""
+
+#: includes/class-rmf-admin.php:179
+msgid "Zielordner wählen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:180
+msgid "Abbrechen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:181
+msgid "Kein Ordner gefunden."
+msgstr ""
+
+#: includes/class-rmf-admin.php:182
+msgid "Tipp: Dateien auf einen Ordner ziehen. Mehrere Dateien: erst „Mehrfachauswahl“, dann ziehen."
+msgstr ""
+
+#: includes/class-rmf-admin.php:183
+msgid "Ordner anzeigen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:184
+#: includes/class-rmf-admin.php:380
+#: includes/class-rmf-admin.php:381
+#: includes/class-rmf-admin.php:461
+msgid "Ordner & Sortierung"
+msgstr ""
+
+#: includes/class-rmf-admin.php:185
+msgid "Aufklappen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:186
+msgid "Zuklappen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:187
+msgid "Vorschau"
+msgstr ""
+
+#. translators: %1$d: number of files, %2$d: number of folders, %3$d: number of new folders.
+#: includes/class-rmf-admin.php:189
+#, php-format
+msgid "%1$d Dateien ohne Ordner werden in %2$d Ordner einsortiert, davon %3$d neu."
+msgstr ""
+
+#: includes/class-rmf-admin.php:190
+msgid "Alle Dateien liegen bereits in Ordnern. Es gibt nichts zu tun."
+msgstr ""
+
+#. translators: %1$d: current file count, %2$d: total file count.
+#: includes/class-rmf-admin.php:192
+#, php-format
+msgid "Sortiere … %1$d von %2$d"
+msgstr ""
+
+#. translators: %d: number of files sorted.
+#: includes/class-rmf-admin.php:194
+#, php-format
+msgid "Fertig: %d Dateien einsortiert."
+msgstr ""
+
+#. translators: %d: number of files that could not be sorted.
+#: includes/class-rmf-admin.php:196
+#, php-format
+msgid "%d Dateien konnten nicht einsortiert werden."
+msgstr ""
+
+#. translators: %d: number of files to sort.
+#: includes/class-rmf-admin.php:198
+#, php-format
+msgid "Jetzt %d Dateien automatisch einsortieren? Bereits sortierte Dateien bleiben unverändert."
+msgstr ""
+
+#: includes/class-rmf-admin.php:199
+msgid "Wirklich ALLE Ordner entfernen? Die Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Zum Bestätigen RESET eintippen:"
+msgstr ""
+
+#. translators: %d: number of folders removed.
+#: includes/class-rmf-admin.php:201
+#, php-format
+msgid "%d Ordner entfernt."
+msgstr ""
+
+#. translators: %1$d: direct files, %2$d: files including descendants.
+#: includes/class-rmf-admin.php:203
+#, php-format
+msgid "%1$d direkt in diesem Ordner, %2$d mit Unterordnern"
+msgstr ""
+
+#. translators: %d: total number of folders.
+#: includes/class-rmf-admin.php:205
+#, php-format
+msgid "Alle %d Ordner anzeigen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:206
+msgid "Oberste Ebene:"
+msgstr ""
+
+#: includes/class-rmf-admin.php:207
+msgid "Größte Zielordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:333
+msgid "— Ohne Ordner —"
+msgstr ""
+
+#: includes/class-rmf-admin.php:373
+msgid "Einstellungen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:414
+#: includes/class-rmf-admin.php:427
+msgid "Keine Berechtigung."
+msgstr ""
+
+#: includes/class-rmf-admin.php:431
+msgid "Bitte eine JSON-Datei bis 1 MB auswählen."
+msgstr ""
+
+#: includes/class-rmf-admin.php:435
+msgid "Die JSON-Datei konnte nicht gelesen werden."
+msgstr ""
+
+#: includes/class-rmf-admin.php:439
+msgid "Die JSON-Datei ist ungültig oder zu groß."
+msgstr ""
+
+#: includes/class-rmf-admin.php:463
+msgid "Einstellungen gespeichert."
+msgstr ""
+
+#: includes/class-rmf-admin.php:469
+msgid "Dateien gesamt"
+msgstr ""
+
+#: includes/class-rmf-admin.php:473
+msgid "ohne Ordner"
+msgstr ""
+
+#: includes/class-rmf-admin.php:481
+msgid "ohne Beitrag"
+msgstr ""
+
+#: includes/class-rmf-admin.php:486
+msgid "Automatisch einsortieren"
+msgstr ""
+
+#: includes/class-rmf-admin.php:487
+msgid "Legt passende Ordner an und ordnet alle Dateien ohne Ordner zu. Bereits einsortierte Dateien bleiben unverändert. Es werden keine Dateien auf dem Server verschoben, URLs bleiben gleich."
+msgstr ""
+
+#: includes/class-rmf-admin.php:489
+msgid "Schema"
+msgstr ""
+
+#: includes/class-rmf-admin.php:503
+msgid "Vorschau berechnen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:504
+msgid "Jetzt einsortieren"
+msgstr ""
+
+#: includes/class-rmf-admin.php:511
+msgid "Ordnerstruktur sichern"
+msgstr ""
+
+#: includes/class-rmf-admin.php:512
+msgid "Export enthält nur Ordnernamen, Hierarchie und Reihenfolge. Der Import ergänzt Ordner; er ändert keine Dateizuordnungen."
+msgstr ""
+
+#: includes/class-rmf-admin.php:513
+msgid "JSON exportieren"
+msgstr ""
+
+#: includes/class-rmf-admin.php:516
+msgid "JSON-Datei (max. 1 MB)"
+msgstr ""
+
+#: includes/class-rmf-admin.php:518
+msgid "Ordner importieren"
+msgstr ""
+
+#: includes/class-rmf-admin.php:522
+msgid "Letzte Änderungen"
+msgstr ""
+
+#. translators: %1$d: User ID, %2$d: number of affected objects.
+#: includes/class-rmf-admin.php:531
+#, php-format
+msgid "Benutzer-ID %1$d, Anzahl %2$d"
+msgstr ""
+
+#: includes/class-rmf-admin.php:540
+msgid "Neue Uploads"
+msgstr ""
+
+#: includes/class-rmf-admin.php:541
+msgid "Dateien, die in einem geöffneten Ordner hochgeladen werden, landen immer in diesem Ordner. Für alle anderen Uploads (z. B. direkt im Beitrag) gilt:"
+msgstr ""
+
+#: includes/class-rmf-admin.php:543
+msgid "Regel für neue Uploads"
+msgstr ""
+
+#: includes/class-rmf-admin.php:545
+msgid "Nicht automatisch einsortieren (bleiben „Ohne Ordner“)"
+msgstr ""
+
+#. translators: %s: Schema-Name
+#: includes/class-rmf-admin.php:550
+#, php-format
+msgid "Automatisch: %s"
+msgstr ""
+
+#: includes/class-rmf-admin.php:556
+msgid "Deinstallation"
+msgstr ""
+
+#: includes/class-rmf-admin.php:560
+msgid "Beim Löschen des Plugins alle Ordner entfernen (Dateien bleiben immer erhalten)."
+msgstr ""
+
+#: includes/class-rmf-admin.php:561
+msgid "(nur Administratoren)"
+msgstr ""
+
+#: includes/class-rmf-admin.php:564
+msgid "Speichern"
+msgstr ""
+
+#: includes/class-rmf-admin.php:568
+msgid "Neu anfangen"
+msgstr ""
+
+#: includes/class-rmf-admin.php:569
+msgid "Entfernt alle Ordner. Alle Dateien bleiben erhalten und stehen danach unter „Ohne Ordner“. Praktisch, um mit einem anderen Schema neu zu sortieren."
+msgstr ""
+
+#: includes/class-rmf-admin.php:570
+msgid "Alle Ordner entfernen …"
+msgstr ""
+
+#: includes/class-rmf-admin.php:574
+msgid "WP-CLI: wp medien-ordner stats · wp medien-ordner sort --scheme=date|type|post|kind|shop [--dry-run] · wp medien-ordner reset --yes"
+msgstr ""
+
+#: includes/class-rmf-audit.php:36
+msgid "Ordner angelegt"
+msgstr ""
+
+#: includes/class-rmf-audit.php:37
+msgid "Ordner umbenannt"
+msgstr ""
+
+#: includes/class-rmf-audit.php:38
+msgid "Ordner verschoben"
+msgstr ""
+
+#: includes/class-rmf-audit.php:39
+msgid "Ordner gelöscht"
+msgstr ""
+
+#: includes/class-rmf-audit.php:40
+msgid "Ordner gesammelt gelöscht"
+msgstr ""
+
+#: includes/class-rmf-audit.php:41
+msgid "Ordner zurückgesetzt"
+msgstr ""
+
+#: includes/class-rmf-audit.php:42
+msgid "Automatische Sortierung abgeschlossen"
+msgstr ""
+
+#: includes/class-rmf-audit.php:43
+msgid "Dateien verschoben"
+msgstr ""
+
+#: includes/class-rmf-audit.php:44
+msgid "Ordnerstruktur importiert"
+msgstr ""
+
+#: includes/class-rmf-audit.php:46
+msgid "Änderung"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:27
+msgid "Nach Upload-Datum"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:28
+msgid "2024 › 03 März"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:31
+msgid "Nach Verwendung"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:32
+msgid "News › 2024 · Seiten › 2021 · Ohne Beitrag › 2020"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:35
+msgid "Nach Beitrag"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:36
+msgid "News › 2024 › Spielbericht … · Seiten › GFL · Teams › Herren"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:39
+msgid "Nach Dateityp"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:40
+msgid "Bilder › 2024 · Videos › 2023 · Dokumente › 2022"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:43
+msgid "Nach Shop-Bereich"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:44
+msgid "Produkte › Trikots · Produkte › Caps · News › 2024 · Ohne Beitrag › 2020"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:113
+msgid "News"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:114
+msgid "Seiten"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:128
+msgid "Bilder"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:129
+msgid "Videos"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:130
+msgid "Audio"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:132
+msgid "Dokumente"
+msgstr ""
+
+#: includes/class-rmf-autosort.php:168
+msgid "Ohne Kategorie"
+msgstr ""
+
+#. translators: %d: Beitrags-ID
+#: includes/class-rmf-autosort.php:210
+#, php-format
+msgid "Ohne Titel (#%d)"
+msgstr ""
+
+#: includes/class-rmf-folders.php:50
+#: includes/class-rmf-folders.php:51
+msgid "Medien-Ordner"
+msgstr ""
+
+#: includes/class-rmf-folders.php:82
+msgid "Medien-Ordner werden nur über die Mediathek angelegt."
+msgstr ""
+
+#: includes/class-rmf-folders.php:415
+#: includes/class-rmf-folders.php:469
+msgid "Bitte einen Ordnernamen angeben."
+msgstr ""
+
+#: includes/class-rmf-folders.php:418
+msgid "Der übergeordnete Ordner existiert nicht mehr."
+msgstr ""
+
+#: includes/class-rmf-folders.php:421
+#: includes/class-rmf-folders.php:472
+msgid "Ein Ordner mit diesem Namen existiert hier bereits."
+msgstr ""
+
+#: includes/class-rmf-folders.php:466
+#: includes/class-rmf-folders.php:488
+#: includes/class-rmf-folders.php:625
+#: includes/class-rmf-rest.php:350
+msgid "Ordner nicht gefunden."
+msgstr ""
+
+#: includes/class-rmf-folders.php:491
+msgid "Der Zielordner existiert nicht mehr."
+msgstr ""
+
+#: includes/class-rmf-folders.php:494
+msgid "Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner verschoben werden."
+msgstr ""
+
+#: includes/class-rmf-folders.php:498
+msgid "Im Zielordner gibt es bereits einen Ordner mit diesem Namen."
+msgstr ""
+
+#: includes/class-rmf-folders.php:637
+msgid "Der Ordner konnte nicht gelöscht werden."
+msgstr ""
+
+#: includes/class-rmf-folders.php:699
+msgid "Zielordner nicht gefunden."
+msgstr ""
+
+#: includes/class-rmf-rest.php:22
+#: includes/class-rmf-rest.php:41
+msgid "Sicherheitsprüfung fehlgeschlagen."
+msgstr ""
+
+#: includes/class-rmf-rest.php:321
+msgid "Datei nicht gefunden."
+msgstr ""
+
+#: includes/class-rmf-rest.php:440
+msgid "Der Import darf höchstens 1 MB groß sein."
+msgstr ""
+
+#: includes/class-rmf-rest.php:444
+msgid "Der Import enthält zu viele Ordner."
+msgstr ""
+
+#: includes/class-rmf-rest.php:449
+msgid "Die Ordnerstruktur ist ungültig."
+msgstr ""
+
+#: includes/class-rmf-rest.php:453
+msgid "Die Ordnerhierarchie ist ungültig."
+msgstr ""
+
+#: includes/class-rmf-rest.php:471
+msgid "Es können höchstens 200 Ordner auf einmal gelöscht werden."
+msgstr ""
+
+#: includes/class-rmf-search.php:51
+msgid "Querformat"
+msgstr ""
+
+#: includes/class-rmf-search.php:52
+msgid "Hochformat"
+msgstr ""
+
+#: includes/class-rmf-search.php:53
+msgid "Quadratisch"
+msgstr ""
+
+#: includes/class-rmf-search.php:54
+msgid "Panorama / Banner"
+msgstr ""
+
+#: includes/class-rmf-search.php:55
+msgid "Groß (ab 1920 px)"
+msgstr ""
+
+#: includes/class-rmf-search.php:56
+msgid "Klein (unter 600 px)"
+msgstr ""
+
+#: includes/class-rmf-search.php:57
+msgid "Ohne Alt-Text"
+msgstr ""
+
+#: includes/class-rmf-search.php:303
+msgid "Maße"
+msgstr ""
+
+#: includes/class-rmf-search.php:304
+msgid "Größe"
+msgstr ""
+
+#: includes/class-rmf-search.php:331
+msgid "Nach Eigenschaft filtern"
+msgstr ""
+
+#: includes/class-rmf-search.php:355
+msgid "Beitragsbild"
+msgstr ""
+
+#: includes/class-rmf-search.php:355
+msgid "Feld"
+msgstr ""
+
+#: includes/class-rmf-search.php:360
+msgid "Produktgalerie"
+msgstr ""
+
+#: includes/class-rmf-search.php:370
+msgid "im Inhalt"
+msgstr ""
+
+#: includes/class-rmf-search.php:375
+msgid "Theme-Einstellung"
+msgstr ""
+
+#: includes/class-rmf-search.php:379
+msgid "Website-Icon"
+msgstr ""
+
+#: includes/class-rmf-search.php:401
+msgid "Keine Verwendung gefunden (Beiträge, Seiten, Beitragsbilder, Theme-Einstellungen)."
+msgstr ""
+
+#. translators: %d: weitere Fundstellen
+#: includes/class-rmf-search.php:415
+#, php-format
+msgid "und %d weitere"
+msgstr ""
+
+#: includes/class-rmf-search.php:426
+msgid "wird gesucht …"
+msgstr ""
+
+#: includes/class-rmf-search.php:429
+msgid "Verwendet in"
+msgstr ""

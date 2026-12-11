@@ -1311,3 +1311,39 @@ a.rmf-stat:hover {
 	max-width: none;
 	margin: 0;
 }
+
+/* Ausreichende Touch-Ziele für Ordnerauswahl und Sammelaktionen. */
+.rmf-folder-select {
+	flex: 0 0 44px;
+	width: 44px;
+	min-width: 44px;
+	height: 44px;
+	margin: 0;
+}
+
+.rmf-bulk-actions {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	margin: 0;
+	padding: 4px 8px;
+	background: #fff;
+}
+
+.rmf-toast-action {
+	margin-left: 12px;
+	border: 0;
+	padding: 8px 10px;
+	color: inherit;
+	background: transparent;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+@media (hover: none) {
+	.rmf-act,
+	.rmf-caret {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}

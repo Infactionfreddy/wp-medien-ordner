@@ -47,8 +47,8 @@ final class RMF_Folders {
 			'attachment',
 			array(
 				'labels'                => array(
-					'name'          => __( 'Medien-Ordner', 'royals-media-folders' ),
-					'singular_name' => __( 'Medien-Ordner', 'royals-media-folders' ),
+					'name'          => __( 'Medien-Ordner', 'wp-medien-ordner' ),
+					'singular_name' => __( 'Medien-Ordner', 'wp-medien-ordner' ),
 				),
 				'public'                => false,
 				'publicly_queryable'    => false,
@@ -79,7 +79,7 @@ final class RMF_Folders {
 	 */
 	public static function guard_insert( $term, $taxonomy ) {
 		if ( self::TAX === $taxonomy && ! self::$inserting ) {
-			return new WP_Error( 'rmf_forbidden', __( 'Medien-Ordner werden nur über die Mediathek angelegt.', 'royals-media-folders' ) );
+			return new WP_Error( 'rmf_forbidden', __( 'Medien-Ordner werden nur über die Mediathek angelegt.', 'wp-medien-ordner' ) );
 		}
 		return $term;
 	}
@@ -87,6 +87,11 @@ final class RMF_Folders {
 	/** Ordner sehen, filtern und eigene Dateien einsortieren. */
 	public static function can_use() {
 		return current_user_can( 'upload_files' );
+	}
+
+	/** Recht zum Bearbeiten eines Anhangs, zentral für Zuweisung und Details. */
+	public static function can_edit_attachment( $attachment_id ) {
+		return current_user_can( 'edit_post', (int) $attachment_id );
 	}
 
 	/** Ordner anlegen, umbenennen, verschieben, loeschen. Standard: Redakteure und Admins. */
@@ -407,13 +412,13 @@ final class RMF_Folders {
 		$name   = self::clean_name( $name );
 		$parent = (int) $parent;
 		if ( '' === $name ) {
-			return self::error( 'rmf_empty', __( 'Bitte einen Ordnernamen angeben.', 'royals-media-folders' ) );
+			return self::error( 'rmf_empty', __( 'Bitte einen Ordnernamen angeben.', 'wp-medien-ordner' ) );
 		}
 		if ( $parent && ! self::exists( $parent ) ) {
-			return self::error( 'rmf_parent', __( 'Der übergeordnete Ordner existiert nicht mehr.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_parent', __( 'Der übergeordnete Ordner existiert nicht mehr.', 'wp-medien-ordner' ), 404 );
 		}
 		if ( self::find_child( $name, $parent ) ) {
-			return self::error( 'rmf_exists', __( 'Ein Ordner mit diesem Namen existiert hier bereits.', 'royals-media-folders' ), 409 );
+			return self::error( 'rmf_exists', __( 'Ein Ordner mit diesem Namen existiert hier bereits.', 'wp-medien-ordner' ), 409 );
 		}
 		$order           = self::next_order( $parent );
 		self::$inserting = true;
@@ -458,13 +463,13 @@ final class RMF_Folders {
 		$f    = self::get( $id );
 		$name = self::clean_name( $name );
 		if ( ! $f ) {
-			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'wp-medien-ordner' ), 404 );
 		}
 		if ( '' === $name ) {
-			return self::error( 'rmf_empty', __( 'Bitte einen Ordnernamen angeben.', 'royals-media-folders' ) );
+			return self::error( 'rmf_empty', __( 'Bitte einen Ordnernamen angeben.', 'wp-medien-ordner' ) );
 		}
 		if ( self::find_child( $name, $f['parent'], $f['id'] ) ) {
-			return self::error( 'rmf_exists', __( 'Ein Ordner mit diesem Namen existiert hier bereits.', 'royals-media-folders' ), 409 );
+			return self::error( 'rmf_exists', __( 'Ein Ordner mit diesem Namen existiert hier bereits.', 'wp-medien-ordner' ), 409 );
 		}
 		$r = wp_update_term( $f['id'], self::TAX, array( 'name' => $name ) );
 		self::flush();
@@ -480,17 +485,17 @@ final class RMF_Folders {
 		$f      = self::get( $id );
 		$parent = (int) $parent;
 		if ( ! $f ) {
-			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'wp-medien-ordner' ), 404 );
 		}
 		if ( $parent && ! self::exists( $parent ) ) {
-			return self::error( 'rmf_parent', __( 'Der Zielordner existiert nicht mehr.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_parent', __( 'Der Zielordner existiert nicht mehr.', 'wp-medien-ordner' ), 404 );
 		}
 		if ( $parent === $f['id'] || in_array( $parent, self::descendants( $f['id'] ), true ) ) {
-			return self::error( 'rmf_loop', __( 'Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner verschoben werden.', 'royals-media-folders' ) );
+			return self::error( 'rmf_loop', __( 'Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner verschoben werden.', 'wp-medien-ordner' ) );
 		}
 		if ( $parent !== $f['parent'] ) {
 			if ( self::find_child( $f['name'], $parent, $f['id'] ) ) {
-				return self::error( 'rmf_exists', __( 'Im Zielordner gibt es bereits einen Ordner mit diesem Namen.', 'royals-media-folders' ), 409 );
+				return self::error( 'rmf_exists', __( 'Im Zielordner gibt es bereits einen Ordner mit diesem Namen.', 'wp-medien-ordner' ), 409 );
 			}
 			$r = wp_update_term( $f['id'], self::TAX, array( 'parent' => $parent ) );
 			self::flush();
@@ -617,7 +622,7 @@ final class RMF_Folders {
 	public static function delete( $id ) {
 		$f = self::get( $id );
 		if ( ! $f ) {
-			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_missing', __( 'Ordner nicht gefunden.', 'wp-medien-ordner' ), 404 );
 		}
 		$parent   = $f['parent'];
 		$children = self::sorted_children( $f['id'] );
@@ -629,7 +634,7 @@ final class RMF_Folders {
 		$r     = wp_delete_term( $f['id'], self::TAX );
 		self::flush();
 		if ( is_wp_error( $r ) || ! $r ) {
-			return self::error( 'rmf_delete', __( 'Der Ordner konnte nicht gelöscht werden.', 'royals-media-folders' ), 500 );
+			return self::error( 'rmf_delete', __( 'Der Ordner konnte nicht gelöscht werden.', 'wp-medien-ordner' ), 500 );
 		}
 		return array(
 			'moved_files'   => $files,
@@ -691,7 +696,7 @@ final class RMF_Folders {
 	public static function assign( array $ids, $folder, $check_caps = true ) {
 		$folder = (int) $folder;
 		if ( $folder && ! self::exists( $folder ) ) {
-			return self::error( 'rmf_missing', __( 'Zielordner nicht gefunden.', 'royals-media-folders' ), 404 );
+			return self::error( 'rmf_missing', __( 'Zielordner nicht gefunden.', 'wp-medien-ordner' ), 404 );
 		}
 		$ids     = array_values( array_unique( array_filter( array_map( 'intval', $ids ) ) ) );
 		$moved   = 0;
@@ -701,7 +706,7 @@ final class RMF_Folders {
 		}
 		wp_defer_term_counting( true );
 		foreach ( $ids as $id ) {
-			if ( 'attachment' !== get_post_type( $id ) || ( $check_caps && ! current_user_can( 'edit_post', $id ) ) ) {
+			if ( 'attachment' !== get_post_type( $id ) || ( $check_caps && ! self::can_edit_attachment( $id ) ) ) {
 				$skipped++;
 				continue;
 			}

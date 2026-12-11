@@ -56,7 +56,7 @@
 	}
 
 	let toastTimer;
-	function notify( msg, type ) {
+	function notify( msg, type, action ) {
 		let el = document.getElementById( 'rmf-toast' );
 		if ( ! el ) {
 			el = document.createElement( 'div' );
@@ -65,10 +65,18 @@
 			el.setAttribute( 'aria-live', 'polite' );
 			document.body.appendChild( el );
 		}
-		el.textContent = msg;
+		el.replaceChildren( document.createTextNode( msg ) );
+		if ( action ) {
+			const button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'rmf-toast-action';
+			button.textContent = action.label;
+			button.addEventListener( 'click', () => { action.run(); el.classList.remove( 'is-visible' ); }, { once: true } );
+			el.appendChild( button );
+		}
 		el.className = 'rmf-toast is-visible' + ( 'error' === type ? ' is-error' : '' );
 		clearTimeout( toastTimer );
-		toastTimer = setTimeout( () => el.classList.remove( 'is-visible' ), 'error' === type ? 8000 : 4000 );
+		toastTimer = setTimeout( () => el.classList.remove( 'is-visible' ), 'error' === type ? 8000 : ( action ? 15000 : 4000 ) );
 	}
 
 	const fail = ( e ) => notify( fmt( T.error, ( e && e.message ) || String( e ) ), 'error' );
@@ -364,10 +372,11 @@
 
 			html += `<li role="none" class="rmf-node${ open ? ' is-open' : '' }">
 				<div class="rmf-row${ cur ? ' is-current' : '' }" data-drop-folder="${ id }"${ drag } style="--rmf-level:${ level - 1 }">
+					${ RMF.canManage ? `<input class="rmf-folder-select" type="checkbox" value="${ id }" aria-label="${ esc( T.delete + ': ' + f.name ) }">` : '' }
 					${ hasKids ? `<button type="button" class="rmf-caret" data-act="toggle" data-id="${ id }" tabindex="-1" aria-label="${ esc( open ? T.collapse : T.expand ) }"><span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span></button>` : '<span class="rmf-caret-space"></span>' }
 					${ renaming
 						? `<span class="dashicons dashicons-category" aria-hidden="true"></span><input type="text" class="rmf-input" value="${ esc( f.name ) }" maxlength="100" aria-label="${ esc( T.rename ) }">`
-						: `<a class="rmf-item" role="treeitem" draggable="false" href="${ esc( viewUrl( String( id ) ) ) }" data-view="${ id }" data-id="${ id }" aria-level="${ level }"${ hasKids ? ` aria-expanded="${ open ? 'true' : 'false' }"` : '' }${ cur ? ' aria-current="page"' : '' }>
+						: `<a class="rmf-item" role="treeitem" draggable="false" href="${ esc( viewUrl( String( id ) ) ) }" data-view="${ id }" data-id="${ id }" aria-level="${ level }" aria-selected="${ cur ? 'true' : 'false' }"${ hasKids ? ` aria-expanded="${ open ? 'true' : 'false' }"` : '' }${ cur ? ' aria-current="page"' : '' }>
 							<span class="dashicons dashicons-category" aria-hidden="true"></span><span class="rmf-name" title="${ esc( f.name ) }">${ esc( f.name ) }</span></a>` }
 					${ RMF.canManage && ! renaming ? `<span class="rmf-acts">
 						<button type="button" class="rmf-act" data-act="sub" data-id="${ id }" title="${ esc( T.newSubfolder ) }" aria-label="${ esc( T.newSubfolder + ': ' + f.name ) }"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span></button>
@@ -411,6 +420,7 @@
 
 		const visible = visibleSet();
 		const tree = treeHtml( 0, 1, visible );
+		if ( RMF.canManage ) { html += `<p class="rmf-bulk-actions"><button type="button" class="button button-small" data-act="bulk-delete">${ esc( T.bulkDelete ) }</button></p>`; }
 		html += `<ul class="rmf-tree" role="tree" aria-label="${ esc( T.folders ) }">${ tree }</ul>`;
 		if ( visible && ! visible.size ) {
 			html += `<p class="rmf-empty">${ esc( T.noMatch ) }</p>`;
@@ -811,6 +821,19 @@
 			.catch( fail );
 	}
 
+	function bulkDeleteFolders() {
+		const ids = Array.from( document.querySelectorAll( '#rmf-sidebar .rmf-folder-select:checked' ) ).map( ( input ) => +input.value ).filter( Boolean );
+		if ( ! ids.length ) { notify( T.selectFirst ); return; }
+		if ( ids.length > 200 ) { notify( T.bulkLimit, 'error' ); return; }
+		if ( ! window.confirm( fmt( T.bulkConfirm, ids.length ) ) ) { return; }
+		api( 'folders/bulk-delete', { ids } ).then( ( res ) => {
+			setData( res );
+			S.previews.clear();
+			if ( isFolderView( S.view ) && ! S.folders.has( +S.view ) ) { setView( 'all' ); } else { renderAll(); }
+			notify( fmt( T.deleted ) );
+		} ).catch( fail );
+	}
+
 	function selectedIds() {
 		if ( 'grid' === SCREEN ) {
 			const sel = S.frame && S.frame.state && S.frame.state().get( 'selection' );
@@ -860,6 +883,22 @@
 		model.set( 'compat', Object.assign( {}, compat, { item: tpl.innerHTML } ) );
 	}
 
+	function undoAction( previous ) {
+		if ( ! previous || ! Object.keys( previous ).length ) { return null; }
+		const expires = Date.now() + 15000;
+		return { label: T.undo, run: () => {
+			if ( Date.now() > expires ) { notify( T.undoExpired, 'error' ); return; }
+			const groups = new Map();
+			Object.keys( previous ).forEach( ( id ) => { const folder = +previous[ id ]; groups.set( folder, ( groups.get( folder ) || [] ).concat( +id ) ); } );
+			let failed = false;
+			let latest = null;
+			Array.from( groups ).reduce( ( request, [ folder, ids ] ) => request.then( () => api( 'assign', { ids, folder } ).then( ( result ) => { latest = result; } ).catch( () => { failed = true; } ) ), Promise.resolve() ).then( () => {
+				if ( latest ) { setData( latest ); S.previews.clear(); renderAll(); }
+				notify( failed ? T.undoPartial : T.undoDone, failed ? 'error' : null );
+			} ).catch( fail );
+		} };
+	}
+
 	function moveMedia( ids, folder, panel ) {
 		ids = ids.map( Number ).filter( Boolean );
 		if ( ! ids.length ) {
@@ -872,7 +911,7 @@
 				if ( panel ) {
 					afterPanelMove( panel, ids, folder );
 					renderAll();
-					notify( ( folder ? fmt( T.moved, res.moved, nameOf( folder ) ) : fmt( T.movedNone, res.moved ) ) + ( res.skipped ? ' ' + fmt( T.skipped, res.skipped ) : '' ) );
+					notify( ( folder ? fmt( T.moved, res.moved, nameOf( folder ) ) : fmt( T.movedNone, res.moved ) ) + ( res.skipped ? ' ' + fmt( T.skipped, res.skipped ) : '' ), null, undoAction( res.previous ) );
 					return;
 				}
 				const leaves = ! stillMatches( folder );
@@ -915,7 +954,7 @@
 				if ( res.skipped ) {
 					msg += ' ' + fmt( T.skipped, res.skipped );
 				}
-				notify( msg );
+				notify( msg, null, undoAction( res.previous ) );
 			} )
 			.catch( fail );
 	}

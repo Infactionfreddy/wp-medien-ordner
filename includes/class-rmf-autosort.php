@@ -24,24 +24,24 @@ final class RMF_Autosort {
 	public static function schemes() {
 		return array(
 			'date' => array(
-				'label'   => __( 'Nach Upload-Datum', 'royals-media-folders' ),
-				'example' => __( '2024 › 03 März', 'royals-media-folders' ),
+				'label'   => __( 'Nach Upload-Datum', 'wp-medien-ordner' ),
+				'example' => __( '2024 › 03 März', 'wp-medien-ordner' ),
 			),
 			'type' => array(
-				'label'   => __( 'Nach Verwendung', 'royals-media-folders' ),
-				'example' => __( 'News › 2024 · Seiten › 2021 · Ohne Beitrag › 2020', 'royals-media-folders' ),
+				'label'   => __( 'Nach Verwendung', 'wp-medien-ordner' ),
+				'example' => __( 'News › 2024 · Seiten › 2021 · Ohne Beitrag › 2020', 'wp-medien-ordner' ),
 			),
 			'post' => array(
-				'label'   => __( 'Nach Beitrag', 'royals-media-folders' ),
-				'example' => __( 'News › 2024 › Spielbericht … · Seiten › GFL · Teams › Herren', 'royals-media-folders' ),
+				'label'   => __( 'Nach Beitrag', 'wp-medien-ordner' ),
+				'example' => __( 'News › 2024 › Spielbericht … · Seiten › GFL · Teams › Herren', 'wp-medien-ordner' ),
 			),
 			'kind' => array(
-				'label'   => __( 'Nach Dateityp', 'royals-media-folders' ),
-				'example' => __( 'Bilder › 2024 · Videos › 2023 · Dokumente › 2022', 'royals-media-folders' ),
+				'label'   => __( 'Nach Dateityp', 'wp-medien-ordner' ),
+				'example' => __( 'Bilder › 2024 · Videos › 2023 · Dokumente › 2022', 'wp-medien-ordner' ),
 			),
 			'shop' => array(
-				'label'   => __( 'Nach Shop-Bereich', 'royals-media-folders' ),
-				'example' => __( 'Produkte › Trikots · Produkte › Caps · News › 2024 · Ohne Beitrag › 2020', 'royals-media-folders' ),
+				'label'   => __( 'Nach Shop-Bereich', 'wp-medien-ordner' ),
+				'example' => __( 'Produkte › Trikots · Produkte › Caps · News › 2024 · Ohne Beitrag › 2020', 'wp-medien-ordner' ),
 			),
 		);
 	}
@@ -110,8 +110,8 @@ final class RMF_Autosort {
 
 	public static function type_label( $type ) {
 		$map = array(
-			'post' => __( 'News', 'royals-media-folders' ),
-			'page' => __( 'Seiten', 'royals-media-folders' ),
+			'post' => 'News',
+			'page' => 'Seiten',
 		);
 		if ( isset( $map[ $type ] ) ) {
 			$label = $map[ $type ];
@@ -125,11 +125,11 @@ final class RMF_Autosort {
 	public static function kind_label( $mime ) {
 		$main = strstr( $mime, '/', true );
 		$map  = array(
-			'image' => __( 'Bilder', 'royals-media-folders' ),
-			'video' => __( 'Videos', 'royals-media-folders' ),
-			'audio' => __( 'Audio', 'royals-media-folders' ),
+			'image' => 'Bilder',
+			'video' => 'Videos',
+			'audio' => 'Audio',
 		);
-		return isset( $map[ $main ] ) ? $map[ $main ] : __( 'Dokumente', 'royals-media-folders' );
+		return isset( $map[ $main ] ) ? $map[ $main ] : 'Dokumente';
 	}
 
 	/**
@@ -165,7 +165,7 @@ final class RMF_Autosort {
 		static $cache = array();
 		if ( ! isset( $cache[ $product_id ] ) ) {
 			$terms                = taxonomy_exists( 'product_cat' ) ? get_the_terms( $product_id, 'product_cat' ) : false;
-			$cache[ $product_id ] = ( is_array( $terms ) && $terms ) ? wp_specialchars_decode( $terms[0]->name, ENT_QUOTES ) : __( 'Ohne Kategorie', 'royals-media-folders' );
+			$cache[ $product_id ] = ( is_array( $terms ) && $terms ) ? wp_specialchars_decode( $terms[0]->name, ENT_QUOTES ) : 'Ohne Kategorie';
 		}
 		return $cache[ $product_id ];
 	}
@@ -187,7 +187,7 @@ final class RMF_Autosort {
 			if ( 'shop' === $scheme && self::product_of( (int) $row->ID ) ) {
 				return array( self::type_label( 'product' ), self::product_category( self::product_of( (int) $row->ID ) ) );
 			}
-			return array( __( 'Ohne Beitrag', 'royals-media-folders' ), $year );
+			return array( 'Ohne Beitrag', $year );
 		}
 		$label = self::type_label( $row->ptype );
 		if ( 'shop' === $scheme ) {
@@ -207,7 +207,7 @@ final class RMF_Autosort {
 		$title = trim( wp_strip_all_tags( html_entity_decode( (string) $row->ptitle, ENT_QUOTES, 'UTF-8' ) ) );
 		if ( '' === $title ) {
 			/* translators: %d: Beitrags-ID */
-			$title = sprintf( __( 'Ohne Titel (#%d)', 'royals-media-folders' ), (int) $row->post_parent );
+			$title = sprintf( 'Ohne Titel (#%d)', (int) $row->post_parent );
 		}
 		if ( in_array( $row->ptype, self::DATED_TYPES, true ) ) {
 			return array( $label, substr( (string) $row->pdate, 0, 4 ), $title );
@@ -352,7 +352,7 @@ final class RMF_Autosort {
 		}
 		$path = self::path_for( $rows[0], $scheme );
 		// Shop: ein frisches Bild ist noch in keinem Produkt, nicht in „Ohne Beitrag“ ablegen, sondern spaeter beim Einsortieren zuordnen.
-		if ( 'shop' === $scheme && __( 'Ohne Beitrag', 'royals-media-folders' ) === $path[0] ) {
+		if ( 'shop' === $scheme && 'Ohne Beitrag' === $path[0] ) {
 			return;
 		}
 		$target = RMF_Folders::ensure_path( $path );

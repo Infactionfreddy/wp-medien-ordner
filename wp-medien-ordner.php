@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Medien-Ordner
  * Description: Ordner, Sortierung und erweiterte Suche für die Mediathek, ohne Dateien zu verschieben (Medien → Ordner & Sortierung).
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: infactionfreddy
  * Author URI: https://github.com/Infactionfreddy
  * Plugin URI: https://github.com/Infactionfreddy/wp-medien-ordner
@@ -12,7 +12,7 @@
  * License: GPL-2.0-or-later
  * Update URI: https://github.com/Infactionfreddy/wp-medien-ordner
  *
- * Bis 1.1.0 „Royals Medien-Ordner“ (Ordner royals-media-folders). Interne Namen (Konstanten, Taxonomie, Optionen, Textdomain) bleiben gleich.
+ * Bis 1.1.0 „Royals Medien-Ordner“ (Ordner royals-media-folders). Interne Namen (Konstanten, Taxonomie und Optionen) bleiben gleich.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,18 +37,22 @@ register_activation_hook(
 	}
 );
 
-define( 'RMF_VERSION', '1.2.0' );
+define( 'RMF_VERSION', '1.3.0' );
 define( 'RMF_FILE', __FILE__ );
 define( 'RMF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RMF_URL', plugin_dir_url( __FILE__ ) );
 
 require_once RMF_DIR . 'includes/class-rmf-folders.php';
+require_once RMF_DIR . 'includes/class-rmf-audit.php';
 require_once RMF_DIR . 'includes/class-rmf-autosort.php';
 require_once RMF_DIR . 'includes/class-rmf-search.php';
 require_once RMF_DIR . 'includes/class-rmf-rest.php';
 require_once RMF_DIR . 'includes/class-rmf-admin.php';
 
 add_action( 'init', array( 'RMF_Folders', 'register' ), 5 );
+add_action( 'plugins_loaded', static function () {
+	load_plugin_textdomain( 'wp-medien-ordner', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+} );
 add_filter( 'pre_insert_term', array( 'RMF_Folders', 'guard_insert' ), 10, 2 );
 add_action( 'rest_api_init', array( 'RMF_Rest', 'routes' ) );
 add_action( 'add_attachment', array( 'RMF_Autosort', 'on_upload' ) );
