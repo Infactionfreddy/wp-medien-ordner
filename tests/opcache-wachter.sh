@@ -12,6 +12,6 @@ define("ABSPATH", __DIR__ . "/");
 $plugin = $argv[1];
 require $plugin;
 require $plugin;
-if (!defined("RMF_VERSION") || RMF_VERSION !== "1.3.0") { exit(1); }
+if (!defined("RMF_VERSION") || RMF_VERSION !== "1.3.1") { exit(1); }
 echo "OPcache aktiv; Plugin zweimal ohne Klassendeklarationskonflikt geladen\n";
 ' "$plugin_file"

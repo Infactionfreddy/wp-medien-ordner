@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Medien-Ordner
  * Description: Ordner, Sortierung und erweiterte Suche für die Mediathek, ohne Dateien zu verschieben (Medien → Ordner & Sortierung).
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: infactionfreddy
  * Author URI: https://github.com/Infactionfreddy
  * Plugin URI: https://github.com/Infactionfreddy/wp-medien-ordner
@@ -37,7 +37,7 @@ register_activation_hook(
 	}
 );
 
-define( 'RMF_VERSION', '1.3.0' );
+define( 'RMF_VERSION', '1.3.1' );
 define( 'RMF_FILE', __FILE__ );
 define( 'RMF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RMF_URL', plugin_dir_url( __FILE__ ) );

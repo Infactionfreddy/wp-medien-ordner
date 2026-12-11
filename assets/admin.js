@@ -294,7 +294,6 @@
 			</div>
 			<nav class="rmf-nav" aria-label="${ esc( T.folders ) }"></nav>
 			<div class="rmf-foot">
-				<p class="rmf-hint">${ esc( T.dragHint ) }</p>
 				${ RMF.canSettings ? `<a class="rmf-settings-link" href="${ esc( RMF.urls.settings ) }"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>${ esc( T.settings ) }</a>` : '' }
 			</div>`;
 
@@ -420,8 +419,9 @@
 
 		const visible = visibleSet();
 		const tree = treeHtml( 0, 1, visible );
-		if ( RMF.canManage ) { html += `<p class="rmf-bulk-actions"><button type="button" class="button button-small" data-act="bulk-delete">${ esc( T.bulkDelete ) }</button></p>`; }
+		if ( RMF.canManage ) { html += `<p class="rmf-bulk-actions"><button type="button" class="button button-small" data-act="bulk-delete" aria-pressed="${ nav.classList.contains( 'rmf-selecting' ) ? 'true' : 'false' }">${ esc( T.bulkDelete ) }</button></p>`; }
 		html += `<ul class="rmf-tree" role="tree" aria-label="${ esc( T.folders ) }">${ tree }</ul>`;
+		html += `<p class="rmf-hint">${ esc( T.dragHint ) }</p>`;
 		if ( visible && ! visible.size ) {
 			html += `<p class="rmf-empty">${ esc( T.noMatch ) }</p>`;
 		}
@@ -1117,6 +1117,18 @@
 					break;
 				case 'toggle':
 					toggleOpen( id );
+					break;
+				case 'bulk-delete':
+					{
+						const nav = document.querySelector( '#rmf-sidebar .rmf-nav' );
+						if ( ! nav ) { break; }
+						if ( nav.classList.contains( 'rmf-selecting' ) ) {
+						bulkDeleteFolders();
+						} else {
+							nav.classList.add( 'rmf-selecting' );
+							act.setAttribute( 'aria-pressed', 'true' );
+						}
+					}
 					break;
 				case 'years':
 					S.yearsOpen = ! S.yearsOpen;

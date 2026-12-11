@@ -58,6 +58,7 @@ function wp_insert_term( $name, $taxonomy, $args ) {
 }
 function wp_cache_get_last_changed( $group ) { return '0'; }
 function __( $text, $domain = '' ) { return $text; }
+function wp_date( $format, $timestamp = null ) { return gmdate( $format, null === $timestamp ? time() : $timestamp ); }
 function is_wp_error( $value ) { return $value instanceof WP_Error; }
 function apply_filters( $tag, $value ) { return $value; }
 function register_rest_route( $namespace, $route, $args ) { $GLOBALS['rmf_routes'][ $namespace . $route ] = $args; }

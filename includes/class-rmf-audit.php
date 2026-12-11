@@ -58,4 +58,26 @@ final class RMF_Audit {
 		$log = get_option( self::OPTION, array() );
 		return is_array( $log ) ? array_slice( $log, 0, self::LIMIT ) : array();
 	}
+
+	/** Formatiert einen Eintrag ohne HTML; die Ausgabe wird am Ziel escaped. */
+	public static function format( array $event ) {
+		$date_format = get_option( 'date_format', 'Y-m-d' );
+		$time_format = get_option( 'time_format', 'H:i' );
+		$parts        = array( wp_date( $date_format . ' ' . $time_format, isset( $event['time'] ) ? (int) $event['time'] : 0 ) );
+		$action       = self::label( isset( $event['event'] ) ? $event['event'] : '' );
+		if ( isset( $event['name'] ) && '' !== $event['name'] ) {
+			$action .= ': ' . $event['name'];
+		}
+		$parts[] = $action;
+		if ( isset( $event['created'], $event['reused'] ) ) {
+			$parts[] = sprintf( __( 'angelegt %1$d, wiederverwendet %2$d', 'wp-medien-ordner' ), (int) $event['created'], (int) $event['reused'] );
+		}
+		if ( isset( $event['user'] ) ) {
+			$parts[] = sprintf( __( 'von Benutzer %d', 'wp-medien-ordner' ), (int) $event['user'] );
+		}
+		if ( in_array( isset( $event['event'] ) ? $event['event'] : '', array( 'folders_deleted', 'folders_reset', 'autosort_completed', 'media_moved', 'folders_imported' ), true ) && isset( $event['count'] ) ) {
+			$parts[] = sprintf( __( 'Anzahl %d', 'wp-medien-ordner' ), (int) $event['count'] );
+		}
+		return implode( ' · ', $parts );
+	}
 }

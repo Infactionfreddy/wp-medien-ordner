@@ -1312,13 +1312,32 @@ a.rmf-stat:hover {
 	margin: 0;
 }
 
-/* Ausreichende Touch-Ziele für Ordnerauswahl und Sammelaktionen. */
-.rmf-folder-select {
-	flex: 0 0 44px;
-	width: 44px;
-	min-width: 44px;
-	height: 44px;
-	margin: 0;
+.rmf-folder-select { display: none; flex: 0 0 18px; width: 18px; min-width: 18px; height: 18px; margin: 0; }
+.rmf-nav.rmf-selecting .rmf-folder-select { display: block; }
+.rmf-nav .rmf-hint { margin: 12px 8px 4px; }
+
+.rmf-import-row { display: flex; align-items: stretch; gap: 8px; }
+.rmf-import-row input[type="file"] {
+	flex: 1 1 auto; min-width: 0; height: 36px; padding: 3px;
+	border: 1px solid var(--rmf-line); border-radius: 4px;
+}
+.rmf-import-row input[type="file"]::file-selector-button {
+	min-height: 28px; margin: 0 8px 0 0; padding: 0 10px;
+	border: 1px solid var(--rmf-line); border-radius: 3px;
+	background: #f6f7f7; color: var(--rmf-text); cursor: pointer;
+}
+.rmf-import-row .submit { margin: 0; }
+.rmf-import-submit { height: 36px; }
+.rmf-audit-list { padding-left: 20px; list-style: disc; }
+.rmf-audit-list li { margin: 0 0 6px; overflow-wrap: anywhere; }
+.rmf-scheme { position: relative; padding-left: 38px; }
+.rmf-scheme input { position: absolute; top: 12px; left: 12px; margin: 2px 0 0 !important; }
+
+@media (max-width: 600px) {
+	.rmf-import-row { flex-direction: column; }
+	.rmf-import-row input[type="file"], .rmf-import-row .button {
+		width: 100%; max-width: none; box-sizing: border-box;
+	}
 }
 
 .rmf-bulk-actions {

@@ -34,6 +34,10 @@ Dateien auf dem Server werden **nie** verschoben, umbenannt oder gelöscht. URLs
 | Ansichts-Parameter | `rmf_view` = Ordner-ID, `none`, `unattached`, `y2024` (Liste: `upload.php?mode=list&rmf_view=…`, Raster: im Grid-Query) |
 | Filter | `royals_media_folders_manage_cap`, `royals_media_folders_type_label` (Name der Typ-Ordner, Standard: `post` → „News“, `page` → „Seiten“) |
 
+### Neu in 1.3.1
+
+- Benutzeroberfläche verbessert: kompakte Mehrfachauswahl im Ordnerbaum, lesbares Änderungsprotokoll, mobil angepasste Import-Zeile und Auswahlkarten.
+
 ### Neu in 1.3.0
 
 - **Änderungsprotokoll:** letzte 100 Aktionen mit Benutzer-ID, Zeit und Aktionstyp; keine IP-Adressen oder Mailadressen. Sichtbar nur mit Einstellungsrecht; Option wird bei der Deinstallation auf allen Websites entfernt.
@@ -90,6 +94,11 @@ https://github.com/Infactionfreddy/wp-medien-ordner (öffentlich). Tag je Versio
 Die Klasse `RMF_Folders` wird von Royals AFVD und vom WP WebP-Konverter genutzt; dieses Plugin ruft an einer Stelle `royals_game()` auf, falls vorhanden. Rechte über den Filter `royals_media_folders_settings_cap`.
 
 ## 1.3.0 (11.12.2026)
+
+## 1.3.1 (11.12.2026)
+
+- Oberfläche für Ordnerbaum, Änderungsprotokoll, Import und automatische Sortierung überarbeitet.
+- Änderungsprotokoll folgt dem WordPress-Datums-/Zeitformat und zeigt Sammelanzahlen nur für Sammelaktionen.
 
 - REST-Rechte- und Nonce-Prüfungen mit PHPUnit-Testabdeckung für anonyme Nutzer, Rollen, Dateirechte und Eingabegrenzen.
 - Textdomäne vereinheitlicht und POT-Vorlage erstellt; `load_plugin_textdomain` registriert.

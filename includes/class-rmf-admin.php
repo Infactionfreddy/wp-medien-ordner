@@ -514,33 +514,18 @@ final class RMF_Admin {
 				<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=rmf_export_folders' ), 'rmf_export_folders' ) ); ?>"><?php esc_html_e( 'JSON exportieren', 'wp-medien-ordner' ); ?></a></p>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 					<input type="hidden" name="action" value="rmf_import_folders" /><?php wp_nonce_field( 'rmf_import_folders' ); ?>
-					<label for="rmf-import-file"><?php esc_html_e( 'JSON-Datei (max. 1 MB)', 'wp-medien-ordner' ); ?></label>
-					<input id="rmf-import-file" type="file" name="rmf_import_file" accept="application/json,.json" required />
-					<?php submit_button( __( 'Ordner importieren', 'wp-medien-ordner' ), 'secondary', 'submit', false ); ?>
+					<div class="rmf-import-row">
+						<label class="screen-reader-text" for="rmf-import-file"><?php esc_html_e( 'JSON-Datei (max. 1 MB)', 'wp-medien-ordner' ); ?></label>
+						<input id="rmf-import-file" type="file" name="rmf_import_file" accept="application/json,.json" required />
+						<?php submit_button( __( 'Ordner importieren', 'wp-medien-ordner' ), 'secondary', 'submit', false, array( 'class' => 'rmf-import-submit' ) ); ?>
+					</div>
 				</form>
 			</div>
 			<div class="rmf-card">
 				<h2><?php esc_html_e( 'Letzte Änderungen', 'wp-medien-ordner' ); ?></h2>
-				<ul>
+				<ul class="rmf-audit-list">
 					<?php foreach ( RMF_Audit::all() as $event ) : ?>
-						<li>
-							<?php echo esc_html( wp_date( 'Y-m-d H:i:s', (int) $event['time'] ) ); ?> ·
-							<?php echo esc_html( RMF_Audit::label( $event['event'] ) ); ?> ·
-							<?php
-							$count = isset( $event['count'] ) ? (int) $event['count'] : 1;
-							if ( isset( $event['name'] ) ) {
-								printf( ' · %s', esc_html( $event['name'] ) );
-							}
-							if ( isset( $event['folder'] ) ) {
-								printf( ' · ID %d', (int) $event['folder'] );
-							}
-							if ( isset( $event['created'], $event['reused'] ) ) {
-								printf( ' · %s', esc_html( sprintf( __( 'angelegt %1$d, wiederverwendet %2$d', 'wp-medien-ordner' ), (int) $event['created'], (int) $event['reused'] ) ) );
-							}
-							/* translators: %1$d: User ID, %2$d: number of affected objects. */
-							printf( esc_html__( 'Benutzer-ID %1$d, Anzahl %2$d', 'wp-medien-ordner' ), (int) $event['user'], $count );
-							?>
-						</li>
+						<li<?php echo isset( $event['folder'] ) ? ' title="' . esc_attr( sprintf( __( 'Ordner-ID %d', 'wp-medien-ordner' ), (int) $event['folder'] ) ) . '"' : ''; ?>><?php echo esc_html( RMF_Audit::format( $event ) ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
